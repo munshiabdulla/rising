@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rising Academy – Exam & Result Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style id="pageStyle">@page{size:A4 portrait;margin:0}</style>
+<style>
+:root{--ui:'Baloo 2','Segoe UI',Arial,sans-serif;--navy:#1f4e78;--sun:#ffd43b;--crayon:#ef5350;--leaf:#43a047;--grape:#7e57c2;--sky:#5b9bd5;--ink:#1b2a3a;--paper:#fffdf6;--line:#d6e6f5}
+*{box-sizing:border-box}
+body{margin:0;padding:12px 12px 110px;font-family:var(--ui);color:var(--ink);min-height:100vh;background:linear-gradient(180deg,#bfe3ff 0%,#e3f2ff 55%,#fff7d6 100%) fixed}
+.hidden{display:none!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.deco{position:fixed;left:0;right:0;bottom:0;height:95px;z-index:0;pointer-events:none}.deco svg{width:100%;height:100%;display:block}
+.cloud{position:fixed;z-index:0;pointer-events:none;opacity:.9}.cloud.c1{top:40px;left:4%;width:120px}.cloud.c2{top:110px;right:6%;width:90px}
+#loginView,#appView{position:relative;z-index:1}
+/* login */
+.login-shell{max-width:860px;margin:24px auto;background:#fff;border:4px solid var(--navy);border-radius:26px;overflow:hidden;box-shadow:0 10px 0 #16395a,0 22px 40px rgba(31,78,120,.25);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.cartoon-side{background:linear-gradient(180deg,#d7ecff 0%,#eef7ff 70%,#e8f8e0 100%);padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.cartoon-badge{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:4px 14px;border-radius:999px}
+.school-svg{width:100%;max-width:300px;height:auto;margin:8px 0}
+.cs-title{font-size:28px;font-weight:800;color:var(--navy);line-height:1}.cs-sub{font-size:14px;color:#3d5570}
+.abc{display:flex;gap:6px;margin-top:10px}.abc span{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:800;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.abc span:nth-child(1){background:var(--crayon)}.abc span:nth-child(2){background:#fb8c00}.abc span:nth-child(3){background:var(--leaf)}.abc span:nth-child(4){background:var(--sky)}.abc span:nth-child(5){background:var(--grape)}.abc span:nth-child(6){background:#ec407a}
+.form-side{padding:26px 26px 22px;background:var(--paper);background-image:repeating-linear-gradient(180deg,transparent 0 31px,var(--line) 31px 32px);border-left:3px dashed #f3b6b6}
+.login-title{color:var(--navy);font-size:26px;font-weight:800;margin:0}.login-sub{font-size:13px;color:#4b6178;margin-bottom:12px}
+.form-side label{margin-top:8px}.pw{display:flex;gap:6px}.pw input{flex:1}.login-msg{margin-top:12px;font-size:13px;font-weight:700;color:#0f766e;min-height:20px}
+/* controls */
+label{display:block;font-size:13px;font-weight:700;margin-bottom:3px;color:#24384d}
+label.chk{display:flex;align-items:center;gap:6px;font-weight:600;margin:0;padding:5px 0}label.chk input{width:auto}
+input,select,textarea{width:100%;padding:8px 10px;border:2px solid #b7c9dc;border-radius:10px;font-size:14px;font-family:var(--ui);background:#fff;color:var(--ink)}
+textarea{resize:vertical}input[type=color]{padding:2px;height:38px}input:disabled{background:#f1f5f9;color:#94a3b8}
+button{border:none;border-radius:12px;padding:8px 13px;font-size:14px;font-weight:700;font-family:var(--ui);cursor:pointer;background:#e7eef6;color:var(--ink);box-shadow:0 3px 0 #b8c7d8;transition:transform .08s}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #b8c7d8}button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:#1e6fd9;color:#fff;box-shadow:0 3px 0 #134a94}button.success{background:var(--leaf);color:#fff;box-shadow:0 3px 0 #2b6e2f}
+button.warn{background:#f59e0b;color:#3b2500;box-shadow:0 3px 0 #b45309}button.danger{background:var(--crayon);color:#fff;box-shadow:0 3px 0 #a12a28}
+button.soft{background:#e0f2fe;color:#0369a1;box-shadow:0 3px 0 #9fd1ef}button.big{width:100%;padding:12px;font-size:17px;margin-top:14px}button.sm{padding:4px 8px;font-size:12px;border-radius:9px}
+/* app */
+.topbar{max-width:1100px;margin:0 auto 12px;background:#fff;border:3px solid var(--navy);border-radius:20px;padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 6px 0 #16395a}
+.topbar::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:repeating-linear-gradient(90deg,var(--crayon) 0 40px,#fb8c00 40px 80px,var(--sun) 80px 120px,var(--leaf) 120px 160px,var(--sky) 160px 200px,var(--grape) 200px 240px)}
+.brand{display:flex;align-items:center;gap:10px}.owl{width:46px;height:46px}.brand-name{font-size:22px;font-weight:800;color:var(--navy);line-height:1}
+.top-actions{display:flex;gap:6px;flex-wrap:wrap}.tabs{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.tabs button{background:#f1f6fb;box-shadow:0 3px 0 #c9d8e7}.tabs button.active{background:var(--navy);color:#fff;box-shadow:0 3px 0 #0f2f4d}
+.panel{max-width:1100px;margin:0 auto 14px;background:#fff;border:2px solid #c8d9ea;border-radius:20px;padding:16px;box-shadow:0 5px 0 #c8d9ea}
+.panel h3{margin:0 0 12px;color:var(--navy);font-size:20px;display:flex;align-items:center;gap:8px}
+.panel h3 .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:#fff4c2}
+.panel.slim{padding:8px 12px}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.sync-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#globalStatus{font-size:13px;font-weight:700;color:#0f766e}#adminUrlWrap{display:flex;gap:6px;flex-wrap:wrap}#adminUrlWrap input{width:260px;padding:5px 8px;font-size:13px}
+.badge{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;display:inline-block}
+.b-pending{background:#fef3c7;color:#92400e}.b-locked{background:#dcfce7;color:#166534}.b-rejected{background:#fee2e2;color:#991b1b}.b-role{background:#e0f2fe;color:#075985}
+.note{background:#fff8e1;border:2px dashed #f5c242;border-radius:12px;padding:8px 10px;font-size:13px;margin-bottom:10px}
+.note.err{background:#fee2e2;border-color:#f87171;color:#991b1b;font-weight:700}
+.empty{text-align:center;padding:18px;color:#5b7088;font-size:14px}.empty svg{width:60px;height:60px;display:block;margin:0 auto 6px}
+.tbl-wrap{overflow-x:auto}
+table.data-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+table.data-table th,table.data-table td{border:1px solid #c3d3e4;padding:6px;text-align:center}
+table.data-table th{background:#ddebf7;color:var(--navy)}table.data-table tbody tr:nth-child(even){background:#f8fbff}table.data-table td.l{text-align:left;font-weight:600}
+.num-inp{width:58px;text-align:center;padding:4px;font-size:13px;border-radius:8px}.inp-err{border-color:#dc2626!important;background:#fef2f2!important}
+.row-btns{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.sum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:10px}
+.sum-box{background:#f0f8ff;border:2px solid #b9d8f3;border-radius:14px;padding:8px 10px;font-size:13px}.sum-box b{color:var(--navy);display:block;font-size:14px}
+.sum-box.grand{background:#fff4c2;border-color:#f5c242}
+details.sec{border:2px solid #d3e2f1;border-radius:14px;margin-bottom:8px;background:#fbfdff}
+details.sec>summary{cursor:pointer;font-weight:800;color:var(--navy);padding:9px 12px;font-size:15px}
+details.sec>div{padding:4px 12px 12px}
+.asset-prev{height:44px;max-width:120px;object-fit:contain;border:1px dashed #b7c9dc;border-radius:8px;background:#fff;margin-top:4px;display:block}
+.modal-back{position:fixed;inset:0;background:rgba(15,30,50,.55);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow:auto}
+.modal{background:#fff;border:3px solid var(--navy);border-radius:20px;max-width:760px;width:100%;padding:16px;box-shadow:0 10px 0 #16395a}
+.modal h4{margin:0 0 6px;color:var(--navy);font-size:20px}
+/* documents */
+.rc-wrapper{display:flex;flex-direction:column;gap:16px;align-items:center;position:relative;z-index:1;max-width:1100px;margin:0 auto}
+.rc-page{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25);display:flex;flex-direction:column;position:relative;overflow:hidden;box-sizing:border-box;flex-shrink:0}
+.rc-cell{flex:1;min-height:0;position:relative}
+.rc-card{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;box-sizing:border-box;font-family:var(--f);font-size:var(--fs);color:var(--tc)}
+.rc-bgimg,.rc-pat{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none}.rc-inner{position:absolute;pointer-events:none}
+.rc-scaler{position:absolute;top:0;left:0;transform-origin:0 0;display:flex;flex-direction:column;padding:var(--pad);box-sizing:border-box;font-weight:var(--wt);font-style:var(--it)}
+.rc-scaler>*{position:relative;z-index:1}
+.rc-scaler>.rc-watermark{position:absolute;z-index:0;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-28deg);font-size:4.6em;font-weight:800;color:rgba(31,78,120,.08);white-space:nowrap;pointer-events:none}
+.rc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.rc-logo,.rc-logo-sp{width:5.4em;height:5.4em;flex-shrink:0}
+.rc-logo{border:2px solid var(--head);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;color:var(--head);font-size:1.1em;overflow:hidden;background:#fff}
+.rc-logo img{width:100%;height:100%;object-fit:cover}.rc-logo small{font-size:.65em}
+.rc-center{text-align:center;flex:1}.rc-name{font-size:2.3em;font-weight:800;color:var(--head);line-height:1.05}
+.rc-sub{font-size:.95em;font-style:italic;color:#334155}.rc-addr{font-size:1em;font-weight:700;color:var(--head);margin-top:2px}
+.rc-meta{font-size:.78em;text-align:right;color:#334155;line-height:1.35;min-width:10em}
+.rc-student-box,.rc-term-table,.rc-glance-table,.adm-table{width:100%;border-collapse:collapse;font-size:1em}
+.rc-student-box{margin-top:.7em}
+.rc-student-box td,.rc-term-table th,.rc-term-table td,.rc-glance-table td,.adm-table th,.adm-table td{border:1px solid var(--head);padding:.28em .5em}
+.rc-term-table th,.rc-term-table td,.rc-glance-table td{text-align:center}.rc-term-table td:first-child{text-align:var(--al);font-weight:700}
+.rc-banner{text-align:center;font-size:1.2em;font-weight:800;color:var(--head);background:var(--icel);border:1px solid var(--head);border-bottom:0;padding:.2em 0}
+.rc-banner.big{font-size:1.9em;letter-spacing:.06em;border:2px solid var(--head);margin-top:.7em}
+.rc-term-table{margin-bottom:.5em}.rc-term-title{background:var(--tbl);color:#fff;font-weight:700}
+.rc-subhead{background:var(--ice);color:var(--head);font-weight:700}.rc-total-row{background:var(--icel);font-weight:700}
+.rc-glance-title{background:var(--tbl);color:#fff;text-align:center;font-weight:700;font-size:1.05em;border:1px solid var(--head);padding:.15em}
+.rc-lbl{background:var(--ice);font-weight:700;color:var(--head)}.rc-val{font-weight:700}
+.rc-footer{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-top:1em;gap:10px;font-size:.9em}
+.rc-scale{border:1px solid var(--head);padding:.3em .5em;line-height:1.35;background:rgba(255,255,255,.7)}
+.rc-sig{text-align:center;font-weight:700;color:var(--head);flex:1}.rc-seal-img{max-height:4.2em;max-width:8em;object-fit:contain;display:block;margin:0 auto 2px}
+.rc-sig-line{border-top:1px solid #334155;margin-top:2.4em;padding-top:2px}.rc-sig-line.has-seal{margin-top:2px}
+.rc-examline{text-align:center;font-weight:700;font-size:1.15em;margin:.4em 0;color:var(--head)}
+.adm-row{display:flex;gap:.8em;align-items:stretch;margin-top:.4em}.adm-table th{background:var(--ice);color:var(--head);text-align:left;width:32%}.adm-table{flex:1}
+.adm-photo{width:8.5em;border:2px dashed var(--head);display:grid;place-items:center;text-align:center;color:#64748b;font-size:.85em;min-height:9em}
+.adm-sched{margin-top:.8em}
+.rc-el{touch-action:none;cursor:move;box-sizing:border-box}.rc-el.sel{outline:2px dashed #f59e0b;outline-offset:1px}
+.lh-rs{position:absolute;right:-6px;bottom:-6px;width:12px;height:12px;background:#f59e0b;border-radius:3px;cursor:nwse-resize;z-index:5}
+.adm-photo.has-img{padding:0;overflow:hidden}.adm-photo img{width:100%;height:100%;object-fit:cover}
+.rep-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:8px 0 14px}
+.rep-card{background:linear-gradient(180deg,#fff,#f0f8ff);border:2px solid #b9d8f3;border-radius:16px;padding:12px;cursor:pointer;box-shadow:0 4px 0 #b9d8f3;text-align:center}
+.rep-card:hover{transform:translateY(-2px)}.rep-card.sel{border-color:var(--navy);background:#fff4c2;box-shadow:0 4px 0 #f5c242}
+.rep-card .rc-cls{font-weight:800;color:var(--navy);font-size:17px}.rep-card .rc-num{font-size:30px;font-weight:800;color:var(--crayon)}
+.rep-card .rc-meta2{font-size:12px;color:#334155;margin-top:4px}
+.rep-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:8px}.rep-bar h4{margin:0;color:var(--navy);font-size:18px}.adm-sched th{background:var(--tbl);color:#fff;text-align:center}.adm-sched td{text-align:center}
+.adm-instr{margin-top:.8em;border:1px solid var(--head);padding:.4em .7em;line-height:1.45;background:rgba(255,255,255,.6)}.adm-instr b{color:var(--head)}
+.ct-head{text-align:center}.ct-logo{height:5em;object-fit:contain;margin-bottom:.2em}
+.ct-mid{margin:auto 0;text-align:center}.ct-title{font-size:3em;font-weight:800;color:var(--head);line-height:1.1}
+.ct-pres{margin-top:.6em;font-size:1.1em;font-style:italic}.ct-name{margin:.3em auto;font-size:2.4em;font-weight:800;color:var(--tbl);border-bottom:2px solid var(--tbl);display:inline-block;padding:0 1em;line-height:1.3}
+.ct-body{margin:.6em auto 0;max-width:80%;font-size:1.15em;line-height:1.6}
+@media (prefers-reduced-motion:no-preference){.cloud.c1{animation:drift 40s linear infinite alternate}}@keyframes drift{to{transform:translateX(60px)}}
+@media print{
+  body{background:#fff;padding:0}
+  .topbar,.panel,.deco,.cloud,#loginView,.modal-back,.no-print{display:none!important}
+  #printPreviewArea{display:block!important;gap:0;max-width:none!important;margin:0!important}
+  .rc-page{zoom:1!important;margin:0!important;box-shadow:none!important;break-after:page;page-break-after:always}
+  .rc-page:last-child{break-after:auto;page-break-after:auto}
+  .rc-page{zoom:1!important;width:210mm!important;height:297mm!important}.rc-page.land{width:297mm!important;height:210mm!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="owl" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="38" rx="22" ry="24" fill="#a16207"/><ellipse cx="32" cy="45" rx="13" ry="14" fill="#fde68a"/>
+    <circle cx="23" cy="30" r="9" fill="#fff" stroke="#78350f" stroke-width="1.5"/><circle cx="41" cy="30" r="9" fill="#fff" stroke="#78350f" stroke-width="1.5"/>
+    <circle cx="24" cy="31" r="4" fill="#1b2a3a"/><circle cx="40" cy="31" r="4" fill="#1b2a3a"/><polygon points="32,35 28,40 36,40" fill="#f59e0b"/>
+    <polygon points="32,3 10,11 32,19 54,11" fill="#1f4e78"/><line x1="52" y1="12" x2="54" y2="22" stroke="#ffd43b" stroke-width="2"/><circle cx="54" cy="23" r="2.5" fill="#ffd43b"/>
+  </symbol>
+</svg>
+<svg class="cloud c1" viewBox="0 0 120 50" aria-hidden="true"><g fill="#fff"><ellipse cx="60" cy="32" rx="50" ry="16"/><ellipse cx="45" cy="22" rx="22" ry="16"/><ellipse cx="75" cy="20" rx="18" ry="14"/></g></svg>
+<svg class="cloud c2" viewBox="0 0 120 50" aria-hidden="true"><g fill="#fff"><ellipse cx="60" cy="32" rx="50" ry="16"/><ellipse cx="50" cy="20" rx="20" ry="14"/></g></svg>
+<div class="deco" aria-hidden="true"><svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 55 Q150 10 300 45 T600 40 T900 45 T1200 35 V100 H0Z" fill="#c8f0c0"/><path d="M0 75 Q200 40 400 70 T800 65 T1200 70 V100 H0Z" fill="#8fd88a"/></svg></div>
+
+<!-- LOGIN -->
+<div id="loginView" class="login-shell">
+  <div class="cartoon-side">
+    <div class="cartoon-badge">🎓 ESTD 2008 • Smart Exam Portal</div>
+    <svg class="school-svg" viewBox="0 0 260 200" role="img" aria-label="School building with two happy students">
+      <circle cx="32" cy="32" r="18" fill="#ffd43b"/><g stroke="#ffd43b" stroke-width="3" stroke-linecap="round"><line x1="32" y1="4" x2="32" y2="9"/><line x1="4" y1="32" x2="9" y2="32"/><line x1="12" y1="12" x2="16" y2="16"/><line x1="52" y1="12" x2="48" y2="16"/></g>
+      <rect x="0" y="170" width="260" height="30" fill="#8fd88a"/>
+      <rect x="66" y="82" width="128" height="90" fill="#ffcdb2" stroke="#7f1d1d" stroke-width="2"/><polygon points="58,84 130,40 202,84" fill="#1f4e78" stroke="#0f2f4d" stroke-width="2"/>
+      <circle cx="130" cy="66" r="10" fill="#fff" stroke="#1b2a3a" stroke-width="2"/><path d="M130 59v7h5" stroke="#1b2a3a" stroke-width="2" fill="none"/>
+      <line x1="130" y1="40" x2="130" y2="16" stroke="#334155" stroke-width="2"/><polygon points="130,16 150,21 130,27" fill="#ef5350"/>
+      <rect x="98" y="88" width="64" height="13" rx="3" fill="#fff7d6" stroke="#b45309"/><text x="130" y="98" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1f4e78" font-family="Arial">RISING ACADEMY</text>
+      <g fill="#bae6fd" stroke="#1e3a8a" stroke-width="2"><rect x="78" y="106" width="24" height="20"/><rect x="158" y="106" width="24" height="20"/><rect x="78" y="136" width="24" height="20"/><rect x="158" y="136" width="24" height="20"/></g>
+      <rect x="116" y="130" width="28" height="42" rx="13" fill="#92400e"/><circle cx="138" cy="152" r="2" fill="#ffd43b"/>
+      <circle cx="34" cy="138" r="12" fill="#fde2c4" stroke="#7c4a1e" stroke-width="1.5"/><path d="M22 134 Q34 120 46 134" fill="#3b2a1a"/><circle cx="30" cy="139" r="1.8" fill="#1b2a3a"/><circle cx="38" cy="139" r="1.8" fill="#1b2a3a"/><path d="M30 144 Q34 148 38 144" stroke="#7c4a1e" stroke-width="1.5" fill="none"/>
+      <rect x="24" y="150" width="20" height="21" rx="6" fill="#3b82f6"/><rect x="40" y="150" width="12" height="15" rx="2" fill="#ef5350" stroke="#7f1d1d"/>
+      <circle cx="226" cy="138" r="12" fill="#fde2c4" stroke="#7c4a1e" stroke-width="1.5"/><path d="M214 136 Q226 118 238 136" fill="#1b1b1b"/><circle cx="212" cy="140" r="5" fill="#1b1b1b"/><circle cx="240" cy="140" r="5" fill="#1b1b1b"/>
+      <circle cx="222" cy="139" r="1.8" fill="#1b2a3a"/><circle cx="230" cy="139" r="1.8" fill="#1b2a3a"/><path d="M222 144 Q226 148 230 144" stroke="#7c4a1e" stroke-width="1.5" fill="none"/>
+      <path d="M214 171 L218 150 H234 L238 171Z" fill="#ec407a"/><polygon points="244,150 250,152 242,170 236,168" fill="#ffd43b" stroke="#78350f"/>
+    </svg>
+    <div class="cs-title">Rising Academy</div><div class="cs-sub">Admin & Teachers Portal</div>
+    <div class="abc" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>1</span><span>2</span><span>3</span></div>
+  </div>
+  <form id="loginForm" class="form-side" autocomplete="on">
+    <h1 class="login-title">👋 Welcome! Login</h1>
+    <div class="login-sub">📍 Ichanagari, Jagatballavpur, Howrah – 711408</div>
+    <label for="loginSheetUrl">Google Sheet Web App URL (optional)</label>
+    <input id="loginSheetUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+    <label for="loginUser">User ID</label><input id="loginUser" type="text" autocomplete="username" />
+    <label for="loginPass">Password</label>
+    <div class="pw"><input id="loginPass" type="password" autocomplete="current-password" /><button id="btnShowPw" type="button" class="soft" aria-label="Show password">👁</button></div>
+    <button id="btnLoginNow" type="submit" class="primary big">🚀 Login</button>
+    <div id="loginMsg" class="login-msg">Teacher-ra Admin-er pathano link diye login korun.</div>
+  </form>
+</div>
+
+<!-- APP -->
+<div id="appView" class="hidden">
+  <div class="topbar">
+    <div class="brand"><svg class="owl" aria-hidden="true"><use href="#owl"/></svg><div><div class="brand-name">Rising Academy</div><span id="roleBadge" class="badge b-role"></span></div></div>
+    <div class="top-actions"><button id="btnSyncNow" type="button" class="soft">🔄 Sync from Sheet</button><button id="btnLogoutNow" type="button" class="danger">🚪 Logout</button></div>
+    <nav id="adminNavTabs" class="tabs">
+      <button type="button" data-tab="verify">✅ Verify & Lock</button>
+      <button type="button" data-tab="entry">📝 Marks Entry</button>
+      <button type="button" data-tab="setup">📚 Classes & Subjects</button>
+      <button type="button" data-tab="users">👩‍🏫 Teachers</button>
+      <button type="button" data-tab="design">🎨 Designer</button>
+      <button type="button" data-tab="reports">📊 Reports</button>
+      <button type="button" data-tab="print">🖨️ Print Result / Admit / Certificate</button>
+      <button type="button" data-tab="feature">🤖 Notun feature</button>
+    </nav>
+  </div>
+  <div class="panel slim"><div class="sync-bar"><span id="globalStatus">Ready</span>
+    <div id="adminUrlWrap"><input id="topSheetUrl" type="url" placeholder="Web App URL" /><button id="btnUpdateTopUrl" type="button" class="soft sm">Save URL & Sync</button>
+    <button id="btnSheetTest" type="button" class="warn sm">🧪 Sheet test</button></div></div></div>
+
+  <div id="panelVerify" class="panel">
+    <h3><span class="ic">✅</span>Teacher-der pathano marks: dekhun → Verify & Lock</h3>
+    <div class="grid-4">
+      <div><label>Class</label><select id="verClassFilter"></select></div>
+      <div><label>Status</label><select id="verStatusFilter"><option value="ALL">All status</option><option value="Pending">Pending</option><option value="Locked">Locked</option><option value="Rejected">Rejected</option></select></div>
+      <div><label>Submitted by</label><select id="verTeacherFilter"></select></div>
+      <div style="display:flex;align-items:flex-end"><button type="button" class="success" style="width:100%" onclick="lockAllFiltered()">🔒 Lock all pending (shown)</button></div>
+    </div>
+    <div class="tbl-wrap" id="verifyTableWrap"></div>
+  </div>
+
+  <div id="panelEntry" class="panel hidden">
+    <h3><span class="ic">📝</span>Marks entry</h3>
+    <div class="grid-4">
+      <div><label>Academic Year</label><input id="inpYear" type="text" value="2026" /></div>
+      <div><label>Class</label><select id="inpClass"></select></div>
+      <div><label>Roll No</label><input id="inpRoll" type="text" placeholder="e.g. 1" /></div>
+      <div><label>Student Name</label><input id="inpName" type="text" placeholder="Student full name" /></div>
+    </div>
+    <div class="grid-4">
+      <div><label>Reg. No</label><input id="inpReg" type="text" placeholder="Optional" /></div>
+      <div><label>Promoted to Class</label><input id="inpPromoted" type="text" placeholder="Next class" /></div>
+      <div><label>Term</label><select id="inpTermMode"><option value="all">All 3 terms</option><option value="t1">1st Term only</option><option value="t2">2nd Term only</option><option value="t3">Annual only</option></select></div>
+      <div></div>
+    </div>
+    <div id="entryLockNotice" class="note err hidden">🔒 Admin ei marks verify kore lock korechen. Ekhon shudhu dekhte parben, edit noy.</div>
+    <div id="entryRejectNotice" class="note hidden"></div>
+    <div id="entryFormWrap"></div>
+    <div id="entryXWrap"></div>
+    <div id="saveBarWrap"></div>
+    <div id="teacherViewWrap"></div>
+  </div>
+
+  <div id="panelSetup" class="panel hidden">
+    <h3><span class="ic">📚</span>Classes & subjects</h3>
+    <div class="note" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <strong>➕ Notun class:</strong><input id="newClassName" type="text" placeholder="e.g. Class IX" style="width:180px" />
+      <button type="button" class="primary sm" onclick="addClass()">Add class</button>
+      <span style="flex:1"></span><button type="button" class="danger sm" onclick="deleteClass()">🗑 Delete selected class</button>
+    </div>
+    <div class="grid-4">
+      <div><label>Select Class</label><select id="setupClass"></select></div>
+      <div style="display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;grid-column:span 2">
+        <button type="button" class="primary" onclick="addSetupRow()">+ Add subject</button>
+        <button type="button" class="soft" onclick="copySetupToAll()">Copy to all classes</button>
+        <button type="button" class="success" onclick="saveSetupConfig()">💾 Save classes & subjects</button>
+      </div>
+    </div>
+    <div class="note">Full marks = on-kora component-er total (nijer theke hisab hoy). Subject-er naam bodlale ager marks-o notun naame chole jabe. Jei class-e student ache sheta delete kora jabe na.</div>
+    <div class="note"><b>➕ Notun subject + component</b>
+      <div class="grid-4"><div><label>Subject naam</label><input id="nsName" type="text" placeholder="Science"></div><div style="grid-column:span 2"><label>Component (naam:max, comma diye)</label><input id="nsComps" type="text" placeholder="Written:80, Oral:10, Practical:10"></div><div style="display:flex;align-items:flex-end"><button type="button" class="primary" onclick="addSetupRow()">+ Add subject</button></div></div>
+      <small>Component-er naam ja-i din (jemon Practical, Project). Ekhane Written/Oral/Assignment dile seta nijosh column hishabe thakbe.</small></div>
+    <div class="tbl-wrap" id="setupTableWrap"></div>
+    <div class="note" style="margin-top:12px"><b>📘 Extra table (Project marks, Practical ityadi)</b>
+      <div class="grid-4"><div><label>Table naam</label><input id="xTitle" type="text" placeholder="Project Marks"></div><div style="grid-column:span 2"><label>Subjects (naam:max, comma diye)</label><input id="xSubj" type="text" placeholder="Project:20, Viva:10"></div><div style="display:flex;align-items:flex-end"><button type="button" class="primary" onclick="addExtraTable()">＋ Add extra table</button></div></div>
+      <div id="xList"></div></div>
+  </div>
+
+  <div id="panelUsers" class="panel hidden">
+    <h3><span class="ic">👩‍🏫</span>Teacher logins & permissions</h3>
+    <div class="grid-4">
+      <div><label>Teacher Name</label><input id="tName" type="text" placeholder="Rahim Sir" /></div>
+      <div><label>User ID</label><input id="tUser" type="text" placeholder="rahim01" /></div>
+      <div><label>Password</label><input id="tPass" type="text" placeholder="min 4 characters" /></div>
+      <div><label>Permission</label><select id="tPerm"><option value="ENTRY_ONLY">Marks entry only (nijer entry)</option><option value="ENTRY_AND_VIEW">Marks entry + puro class dekhte parbe</option></select></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="btnTeacherSave" type="button" class="primary" onclick="saveTeacher()">+ Create teacher</button><button id="btnTeacherCancel" type="button" class="soft hidden" onclick="resetTeacherForm()">Cancel edit</button></div>
+    <div class="note" style="margin-top:12px"><strong>Change admin login</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><input id="newAdminId" type="text" placeholder="New admin ID" style="width:180px" /><input id="newAdminPass" type="text" placeholder="New password" style="width:180px" /><button type="button" class="warn" onclick="updateAdminCredentials()">Update admin</button></div></div>
+    <div class="tbl-wrap" id="teacherListWrap"></div>
+  </div>
+
+  <div id="panelDesign" class="panel hidden">
+    <h3><span class="ic">🎨</span>Designer – shob kichu apnar hate</h3>
+    <div class="grid-4">
+      <div><label>Kon document design korben?</label><select id="desDoc"><option value="result">📄 Result Card</option><option value="admit">🎫 Admit Card</option><option value="cert">🏅 Certificate</option></select></div>
+      <div style="display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;grid-column:span 2"><button type="button" class="success" onclick="saveDesignToCloud()">💾 Save design (Sheet-e-o)</button><button type="button" class="warn" onclick="resetDoc()">↺ Ei document default-e phirun</button></div>
+    </div>
+    <div class="note">Ekhane jei change korben niche live preview-te A4 page-e dekhte pabena. <strong>A4-te fit = Auto</strong> dile choto result boro hoye puro page bhore jabe, ar onek data thakle choto hoye ek page-e ashbe.</div>
+    <div id="designForm"></div>
+    <h4 style="color:var(--navy);margin:14px 0 6px">👀 Live A4 preview</h4>
+    <div id="designPreview" class="rc-wrapper"></div>
+  </div>
+
+  <div id="panelReports" class="panel hidden">
+    <h3><span class="ic">📊</span>Reports dashboard</h3>
+    <div class="grid-4">
+      <div><label>Session (year)</label><select id="repYear"></select></div>
+      <div><label>Document</label><select id="repDoc"><option value="result">📄 Result Card</option><option value="admit">🎫 Admit Card</option><option value="cert">🏅 Certificate</option></select></div>
+      <div><label>Term (result)</label><select id="repTerm"><option value="all">All 3 terms</option><option value="t1">1st Term</option><option value="t2">2nd Term</option><option value="t3">Annual</option></select></div>
+      <div><label>Class filter</label><select id="repClass"></select></div>
+    </div>
+    <div class="note">Class card-e click korun → oi class-er student list, protita student-er Print ar Details, ar sob student-er ekshathe PDF.</div>
+    <div id="repCards" class="rep-cards"></div>
+    <div id="repDetail"></div>
+  </div>
+  <div id="panelFeature" class="panel hidden">
+    <h3><span class="ic">🤖</span>Notun feature add korun (AI prompt)</h3>
+    <div class="note">AI-ke direct app-er bhetore rakha hoy nai (GitHub Pages-e API key rakha nirapod noy). Tai: feature likhe "Prompt banao" chapun, Copy kore Claude-er chat-e paste korun, sathe <b>rising-academy-portal.html</b> ar <b>rising-academy-apps-script.gs</b> file dui attach korun. Claude puro updated file dibe, download kore GitHub-e replace korun.</div>
+    <label>Ki feature chan?</label>
+    <textarea id="featReq" rows="5" placeholder="Jemon: Admit card-e class teacher-er signature ar exam date add koro..."></textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button type="button" class="primary" onclick="buildFeaturePrompt()">✨ Prompt banao</button><button type="button" class="soft" onclick="copyFeaturePrompt()">📋 Copy</button></div>
+    <div class="note"><b>📎 Reference file (photo / PDF / video)</b> ekhane select korun. Browser theke AI-e direct pathano jay na, tai niche <b>⬇️ Attachment download</b> diye file gulo download kore Claude-er chat-e attach korun.</div>
+    <input id="featFiles" type="file" multiple accept="image/*,video/*,application/pdf,.txt,.csv,.html,.gs">
+    <div id="featList" style="margin:8px 0"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button type="button" class="soft" onclick="featDownloadAttachments()">⬇️ Attachment download</button><button type="button" class="soft" onclick="downloadSelf()">⬇️ Ekhon-er HTML file</button><button type="button" class="soft" onclick="downloadGs()">⬇️ Apps Script (.gs)</button></div>
+    <textarea id="featOut" rows="12" class="hidden" readonly></textarea>
+  </div>
+  <div id="panelPrint" class="panel hidden">
+    <h3><span class="ic">🖨️</span>Print Result / Admit Card / Certificate</h3>
+    <div class="grid-4">
+      <div><label>Document</label><select id="prtDoc"><option value="result">📄 Result Card</option><option value="admit">🎫 Admit Card</option><option value="cert">🏅 Certificate</option></select></div>
+      <div><label>Year</label><input id="prtYear" type="text" value="2026" /></div>
+      <div><label>Class</label><select id="prtClass"></select></div>
+      <div><label>Scope</label><select id="prtScope"><option value="SINGLE">Single student</option><option value="ALL_CLASS">Whole class (bulk)</option></select></div>
+      <div><label>Student</label><select id="prtStudent"></select></div>
+      <div id="prtTermWrap"><label>Term / Exam</label><select id="prtTerm"><option value="all">All 3 terms</option><option value="t1">1st Term</option><option value="t2">2nd Term</option><option value="t3">Annual</option></select></div>
+      <div id="prtTopWrap" class="hidden"><label>Shudhu top N rank (0 = sobai)</label><input id="prtTop" type="number" min="0" value="0" /></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="success" onclick="printNow()">🖨️ Print / Save PDF</button>
+      <button type="button" class="primary" onclick="downloadAllVisibleAsImages()">🖼️ Download PNG image(s)</button>
+    </div>
+    <div class="note" style="margin-top:10px">💡 Print dialog-e: <b>Paper = A4</b>, <b>Margins = None</b>, <b>Background graphics = ON</b> korun.</div>
+    <details class="sec"><summary>➕ Student list add korun (Admit card / Certificate-er jonno marks chhara)</summary><div>
+      <label>Proti line-e: Roll, Name, Reg No (optional) — upore selected Class & Year-e jabe</label>
+      <textarea id="rosterText" rows="5" placeholder="1, Habib Khan, 1001&#10;2, Rina Das"></textarea>
+      <button type="button" class="primary" style="margin-top:6px" onclick="addRoster()">Add students</button></div></details>
+  </div>
+  <div id="printPreviewArea" class="rc-wrapper hidden"></div>
+</div>
+<div id="modalBack" class="modal-back hidden"><div class="modal" id="modalBody"></div></div>
+
+<script>
+/* ========== CONSTANTS & DOC SCHEMA ========== */
+const DEFAULT_ADMIN={id:"admin",pass:"rising2026"};
+const DEFAULT_CLASSES=["Pre-Nursery","Nursery","KG","Class I","Class II","Class III","Class IV","Class V","Class VI","Class VII","Class VIII"];
+const TERMS=["t1","t2","t3"];
+const TERM_META={t1:{label:"1st Term",title:"1st Term Examination"},t2:{label:"2nd Term",title:"2nd Term Examination"},t3:{label:"Annual",title:"Annual Examination"}};
+const LS_KEY="risingAcademyPortal_v3",SS_KEY="risingAcademySession_v3";
+const FONTS=[["Arial, Helvetica, sans-serif","Arial"],["'Times New Roman', Times, serif","Times New Roman"],["Georgia, serif","Georgia"],["Verdana, Geneva, sans-serif","Verdana"],["Tahoma, Geneva, sans-serif","Tahoma"],["'Trebuchet MS', sans-serif","Trebuchet MS"],["'Courier New', monospace","Courier New"],["'Baloo 2', 'Segoe UI', sans-serif","Baloo 2 (cartoon)"],["'Comic Sans MS', cursive","Comic Sans"]];
+const SCALE_TXT="Grade Scale\nAA: 90–100  A+: 80–89  A: 60–79\nB+: 45–59  B: 35–44  C: 25–34  D: below 25";
+const DOC_META={
+ result:{toggles:[["logo","School logo"],["seal","Principal seal"],["watermark","Watermark"],["studentBox","Student info box"],["banner","Report Card banner"],["woa","W / O / A columns"],["gradeCol","Grade column"],["glance","Result at a Glance"],["rank","Rank"],["promoted","Promoted to class"],["scale","Grade scale box"],["officeSeal","Office seal box"],["sign","Signatures"]],
+  texts:[["schoolName","School name","Rising Academy"],["subTitle","Sub title","An Ideal Govt. Regd. KG School"],["address","Address","Ichanagari, Jagatballavpur, Howrah – WB 711408"],["meta1","Top-right line 1","Govt. Regd. No.- IV - 00652/13"],["meta2","Top-right line 2","DISE Code: 19160900102"],["watermark","Watermark text","RISING ACADEMY"],
+  ["banner","Banner ({year}, {class})","Report Card – {year}"],["t1","1st term title","1st Term Examination"],["t2","2nd term title","2nd Term Examination"],["t3","Annual title","Annual Examination"],
+  ["hSubject","Header: Subject","Subject"],["hW","Header: W","W"],["hO","Header: O","O"],["hA","Header: A","A"],["hTotal","Header: Total","Total"],["hGrade","Header: Grade","Grade"],["totalLbl","Total row ({full})","Total out of ({full})"],
+  ["lName","Label: Name","Name"],["lRoll","Label: Roll","Roll"],["lClass","Label: Class","Class"],["lReg","Label: Reg. No","Reg. No"],["glanceTitle","Glance title","Result at a Glance"],["lGrand","Label: Grand Total","Grand Total"],["lPct","Label: Percentage","Percentage"],["lGrade","Label: Grade","Grade"],["lRank","Label: Rank","Rank"],["lPromoted","Label: Promoted","Promoted to Class"],
+  ["scaleText","Grade scale text","Grade Scale\nAA: 90–100  A+: 80–89  A: 60–79\nB+: 45–59  B: 35–44  C: 25–34  D: below 25",1],["sig1","Signature 1","Class Teacher"],["sig2","Signature 2","Office Seal"],["sig3","Signature 3","Principal"]]},
+ admit:{toggles:[["logo","School logo"],["seal","Principal seal"],["photo","Photo box"],["schedule","Exam routine"],["instr","Instructions"],["sign","Signatures"]],
+  texts:[["schoolName","School name","Rising Academy"],["subTitle","Sub title","An Ideal Govt. Regd. KG School"],["address","Address","Ichanagari, Jagatballavpur, Howrah – WB 711408"],["title","Card title","ADMIT CARD"],["exam","Exam line ({term}, {year})","{term} – {year}"],
+  ["lName","Label: Name","Student Name"],["lRoll","Label: Roll","Roll No"],["lClass","Label: Class","Class"],["lReg","Label: Reg. No","Reg. No"],["lFather","Label: Father","Father's Name"],["lDob","Label: DOB","Date of Birth"],["lVenue","Label: Venue","Exam Centre"],["venue","Venue","Rising Academy, Ichanagari"],["photo","Photo box text","Paste\nPhoto Here",1],
+  ["schedHead","Routine header (| diye alada)","Date | Subject | Time"],["schedule","Routine (proti line: Date | Subject | Time)","10-12-2026 | Bengali | 10:00 AM\n11-12-2026 | English | 10:00 AM\n12-12-2026 | Mathematics | 10:00 AM",1],
+  ["instrTitle","Instruction title","Instructions"],["instr","Instructions (proti line-e ekta)","1. Bring this admit card to the examination hall.\n2. Reach the school 15 minutes before the exam.\n3. Mobile phones are not allowed.\n4. Carry your own pen and pencil.",1],["sig1","Signature 1","Class Teacher"],["sig2","Signature 2","Principal"]]},
+ cert:{toggles:[["logo","School logo"],["seal","Principal seal"],["watermark","Watermark"],["date","Date"],["sign","Signatures"]],
+  texts:[["schoolName","School name","Rising Academy"],["address","Address","Ichanagari, Jagatballavpur, Howrah – WB 711408"],["watermark","Watermark text","RISING ACADEMY"],["title","Certificate title","Certificate of Merit"],["presented","Presented line","This certificate is proudly presented to"],
+  ["body","Body ({name} {class} {roll} {rank} {pct} {grade} {term} {year})","{name}, a student of {class} (Roll No. {roll}), has secured {pct} marks with Grade {grade} and achieved Rank {rank} in the {term} {year}. We wish continued success.",1],
+  ["dateLbl","Date label","Date"],["dateVal","Date (khali = ajker date)",""],["sig1","Signature 1","Class Teacher"],["sig2","Signature 2","Principal"]]}
+};
+const DOC_OVER={result:{},admit:{perPage:2,border:{width:2}},cert:{orient:"landscape",font:"Georgia, serif",size:17,head:"#7a1f1f",table:"#b8860b",cardBg:"#fffdf6",margin:5,
+  border:{style:"double",width:10,color:"#b8860b",radius:0,inner:"yes",innerColor:"#7a1f1f",gap:8},pattern:"stars",patternColor:"#b8860b",patternOpacity:6}};
+
+/* ========== STATE ========== */
+function defaultClassSubjects(){const std=(w,o,a)=>[{k:"w",n:"Written",max:w,on:true,req:true},{k:"o",n:"Oral",max:o,on:o>0,req:false},{k:"a",n:"Assignment",max:a,on:a>0,req:false}];
+ return[{name:"Bengali",comps:std(80,10,10)},{name:"English",comps:std(80,10,10)},{name:"Mathematics",comps:std(80,10,10)},{name:"Science",comps:std(80,10,10)},
+ {name:"G.K.",comps:[{k:"w",n:"Written",max:25,on:true,req:true},{k:"o",n:"Oral",max:0,on:false,req:false},{k:"a",n:"Assignment",max:0,on:false,req:false}]},
+ {name:"Drawing",comps:[{k:"w",n:"Written",max:25,on:true,req:true},{k:"o",n:"Oral",max:0,on:false,req:false},{k:"a",n:"Assignment",max:0,on:false,req:false}]}].map(x=>{x.full=fullOf(x);return x})}
+const db={sheetUrl:"",admin:{...DEFAULT_ADMIN},teachers:[],classes:DEFAULT_CLASSES.slice(),config:{},students:[],design:{},extra:{}};
+DEFAULT_CLASSES.forEach(c=>db.config[c]=defaultClassSubjects());
+let currentSession=null,currentTab="verify",entryLoaded=false,designDoc="result",dTimer=null,editingTeacher=null;
+
+/* ========== HELPERS ========== */
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const filled=v=>v!==undefined&&v!==null&&v!=="";
+const num=v=>filled(v)?Number(v)||0:0;
+const keyOf=st=>[st.cls,st.year,st.roll].join("|");
+const byRoll=(a,b)=>String(a.roll).localeCompare(String(b.roll),undefined,{numeric:true});
+const isAdmin=()=>currentSession&&currentSession.role==="ADMIN";
+const myName=()=>isAdmin()?"Admin":(currentSession.name||currentSession.user);
+function setStatus(m,e){const el=$("globalStatus");el.style.color=e?"#b91c1c":"#0f766e";el.textContent=m}
+function loginMsg(m,e){const el=$("loginMsg");el.style.color=e?"#b91c1c":"#0f766e";el.textContent=m}
+function isObj(x){return x&&typeof x==="object"&&!Array.isArray(x)}
+function deepMerge(t,s){Object.keys(s||{}).forEach(k=>{if(isObj(s[k])&&isObj(t[k]))deepMerge(t[k],s[k]);else t[k]=isObj(s[k])?JSON.parse(JSON.stringify(s[k])):s[k]});return t}
+function lighten(h,a){h=/^#[0-9a-f]{6}$/i.test(h)?h:"#5b9bd5";const n=parseInt(h.slice(1),16),f=c=>Math.round(c+(255-c)*a);return"#"+[n>>16,(n>>8)&255,n&255].map(c=>f(c).toString(16).padStart(2,"0")).join("")}
+function termTotal(st,tk,subs){if(String(tk).startsWith("x:"))return xTotal(st,tk.slice(2));let obt=0,full=0,any=false;
+ subs.forEach(s=>{const m=(st.terms&&st.terms[tk]&&st.terms[tk][s.name])||{},ac=activeComps(s);if(ac.some(c=>filled(m[c.k]))){any=true;obt+=ac.reduce((a,c)=>a+num(m[c.k]),0);full+=fullOf(s)}});
+ return{obt,full,any}}
+function calcGrade(p){if(p>=90)return"AA";if(p>=80)return"A+";if(p>=60)return"A";if(p>=45)return"B+";if(p>=35)return"B";if(p>=25)return"C";return"D"}
+
+/* ========== DESIGN DEFAULTS ========== */
+function baseDoc(){return{font:"Arial, Helvetica, sans-serif",weight:"normal",italic:"normal",size:12,align:"left",pad:14,textColor:"#0f172a",head:"#1f4e78",table:"#5b9bd5",cardBg:"#ffffff",
+ border:{style:"solid",width:3,color:"#5b9bd5",radius:0,inner:"no",innerColor:"#1f4e78",gap:5},bgFit:"cover",bgOpacity:15,pattern:"none",patternColor:"#1f4e78",patternOpacity:8,
+ mode:"classic",layout:[],orient:"portrait",margin:6,fit:"auto",scale:100,perPage:1,show:{},text:{}}}
+function defaultDoc(doc){const D=deepMerge(baseDoc(),DOC_OVER[doc]||{});DOC_META[doc].toggles.forEach(t=>D.show[t[0]]=true);DOC_META[doc].texts.forEach(t=>D.text[t[0]]=t[2]);return D}
+function normDesign(){const d=db.design||{},A=Object.assign({logo:"",seal:"",office:"",bg_result:"",bg_admit:"",bg_cert:""},d.assets||{}),out={docs:{},assets:A,locks:d.locks||{}};
+ if(d.logoData&&!A.logo)A.logo=d.logoData;if(d.sealData&&!A.seal)A.seal=d.sealData;
+ Object.keys(DOC_META).forEach(k=>out.docs[k]=deepMerge(defaultDoc(k),(d.docs&&d.docs[k])||{}));if(out.docs.result.text.sig2==="Guardian")out.docs.result.text.sig2="Office Seal";db.design=out}
+
+/* ========== STORAGE & SHEET ========== */
+function saveLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify(db));return true}catch(e){setStatus("⚠️ Browser storage full – image chhoto korun.",true);return false}}
+function mergeData(d){
+ db.extra=db.extra||{};if(d.extra&&typeof d.extra==="object")db.extra=d.extra;
+ if(Array.isArray(d.classes)&&d.classes.length)db.classes=d.classes.map(String);
+ if(d.config&&Object.keys(d.config).length)db.config=d.config;
+ db.classes.forEach(c=>{if(!Array.isArray(db.config[c]))db.config[c]=defaultClassSubjects()});
+ if(Array.isArray(d.users))db.teachers=d.users;if(Array.isArray(d.teachers))db.teachers=d.teachers;
+ if(Array.isArray(d.students))db.students=d.students.map(s=>({...s,year:String(s.year),roll:String(s.roll),terms:s.terms||{}}));
+ if(d.design){db.design=deepMerge(JSON.parse(JSON.stringify(db.design||{})),d.design)}
+ if(d.admin&&d.admin.id&&d.admin.pass)db.admin={id:String(d.admin.id),pass:String(d.admin.pass)};
+ normDesign()}
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS_KEY)||"null");if(d){mergeData(d);if(d.sheetUrl)db.sheetUrl=d.sheetUrl}else normDesign()}catch(e){normDesign()}}
+function pushMeta(){pushSheet({action:"SAVE_META",classes:db.classes,config:db.config,users:db.teachers,design:db.design,admin:db.admin,extra:db.extra})}
+function pushStudent(st){const subs=db.config[st.cls]||[],totals={};TERMS.forEach(tk=>{const t=termTotal(st,tk,subs);totals[tk]=t.any?`${t.obt} of ${t.full}`:""});pushSheet({action:"SAVE_STUDENT",key:keyOf(st),student:st,totals})}
+function pullNow(silent,timeoutMs){const url=(db.sheetUrl||"").trim();if(!url){if(!silent)alert("Age Google Sheet Web App URL din.");return Promise.resolve(false)}
+ setStatus("⏳ Google Sheet theke load hocche...");
+ return jsonp(url,{action:"GET_ALL"},timeoutMs||15000).then(d=>{if(!d||d.status!=="ok")throw new Error(d&&d.message||"bad response");
+  mergeData(d);saveLocal();populateClassSelects();setStatus("✅ Sheet theke "+db.students.length+" ta record load holo");if(currentSession)refreshAll();return true})
+ .catch(err=>{setStatus("⚠️ Sheet load hoyni: "+sheetErrText(err),true);return false})}
+/* ========== LOGIN / SESSION ========== */
+async function doLogin(e){if(e)e.preventDefault();const u=$("loginSheetUrl").value.trim();if(u&&u!==db.sheetUrl){db.sheetUrl=u;saveLocal()}
+ const uid=$("loginUser").value.trim(),pwd=$("loginPass").value.trim();if(!uid||!pwd)return loginMsg("User ID ar Password din.",true);
+ const tryLogin=()=>{if(uid===db.admin.id&&pwd===db.admin.pass)return{role:"ADMIN",user:uid};const t=db.teachers.find(x=>String(x.user)===uid&&String(x.pass)===pwd);return t?{role:"TEACHER",user:t.user,name:t.name,perm:t.perm||"ENTRY_ONLY"}:null};
+ let s=tryLogin();
+ if(s){startSession(s);if(db.sheetUrl)pullSheet(true,8000);return}
+ if(!db.sheetUrl)return loginMsg("❌ Bhul ID/Password. Teacher hole Admin-er pathano link diye khulun.",true);
+ $("btnLoginNow").disabled=true;loginMsg("⏳ Google Sheet theke check kora hocche...");
+ const ok=await pullSheet(true,6000);
+ $("btnLoginNow").disabled=false;
+ s=tryLogin();
+ if(s)return startSession(s);
+ loginMsg(ok?"❌ Bhul ID ba Password.":"❌ Internet nei ar ei device-e ei ID cache-e nei. Internet-e ekbar login kore sync korun.",true)}
+function startSession(s){if(db.classes.length)$("inpClass").value=db.classes[0];currentSession=s;try{sessionStorage.setItem(SS_KEY,JSON.stringify(s))}catch(e){}$("loginPass").value="";openApp()}
+function openApp(){$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("topSheetUrl").value=db.sheetUrl||"";
+ const a=isAdmin();$("roleBadge").textContent=a?"Admin":"Teacher: "+myName();$("adminNavTabs").classList.toggle("hidden",!a);$("adminUrlWrap").classList.toggle("hidden",!a);
+ if(a){$("newAdminId").value=db.admin.id;switchTab(currentTab)}else{["panelVerify","panelSetup","panelUsers","panelDesign","panelPrint","printPreviewArea"].forEach(id=>$(id).classList.add("hidden"));$("panelEntry").classList.remove("hidden");renderEntryForm()}
+ setStatus(db.sheetUrl?"Ready • Google Sheet connected":"Ready • Sheet URL nei – data shudhu ei browser-e thakbe")}
+function doLogout(){currentSession=null;try{sessionStorage.removeItem(SS_KEY)}catch(e){}$("appView").classList.add("hidden");$("loginView").classList.remove("hidden");loginMsg("Logged out.")}
+function refreshAll(){if(!currentSession)return;if(isAdmin())switchTab(currentTab);else renderEntryForm()}
+function switchTab(tab){if(!isAdmin())return;currentTab=tab;
+ const P={verify:"panelVerify",entry:"panelEntry",setup:"panelSetup",users:"panelUsers",design:"panelDesign",reports:"panelReports",print:"panelPrint",feature:"panelFeature"};
+ Object.keys(P).forEach(k=>$(P[k]).classList.toggle("hidden",k!==tab));document.querySelectorAll("#adminNavTabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ $("printPreviewArea").classList.toggle("hidden",tab!=="print");
+ if(tab==="verify")renderVerifyTable();if(tab==="entry")renderEntryForm();if(tab==="setup"){renderSetupTable();renderExtraList()}if(tab==="users")renderTeacherList();
+ if(tab==="design"){renderDesignForm();renderDesignPreview()}if(tab==="print"){onPrintDocChange()}if(tab==="reports")renderReports()}
+function populateClassSelects(){const o=db.classes.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+ ["inpClass","setupClass","prtClass"].forEach(id=>{const el=$(id),p=el.value;el.innerHTML=o;el.value=db.classes.includes(p)?p:(db.classes[0]||"")});
+ const vf=$("verClassFilter"),pv=vf.value;vf.innerHTML=`<option value="ALL">All classes</option>`+o;vf.value=db.classes.includes(pv)?pv:"ALL"}
+
+/* ========== MARKS ENTRY ========== */
+function getActiveTerms(){const m=$("inpTermMode").value;return m==="all"?TERMS.slice():[m]}
+function findStudent(cls,year,roll){return db.students.find(s=>s.cls===cls&&String(s.year).trim()===String(year).trim()&&String(s.roll).trim()===String(roll).trim())}
+function onEntryClassChange(){["inpRoll","inpName","inpReg","inpPromoted"].forEach(id=>$(id).value="");entryLoaded=false;renderEntryForm()}
+function loadExistingStudentIntoForm(){const roll=$("inpRoll").value.trim(),st=roll?findStudent($("inpClass").value,$("inpYear").value,roll):null;
+ if(st){$("inpName").value=st.name||"";$("inpReg").value=st.reg||"";$("inpPromoted").value=st.promoted||"";entryLoaded=true}
+ else if(entryLoaded){["inpName","inpReg","inpPromoted"].forEach(id=>$(id).value="");entryLoaded=false}renderEntryForm()}
+function loadStudentIntoForm(idx){const st=db.students[idx];if(!st)return;if(isAdmin()&&currentTab!=="entry")switchTab("entry");
+ $("inpYear").value=st.year;$("inpClass").value=st.cls;$("inpRoll").value=st.roll;$("inpTermMode").value="all";loadExistingStudentIntoForm();$("panelEntry").scrollIntoView({behavior:"smooth"})}
+function renderEntryForm(){if(!currentSession)return;
+ const cls=$("inpClass").value,subs=db.config[cls]||[],terms=getActiveTerms();
+ const ex=$("inpRoll").value.trim()?findStudent(cls,$("inpYear").value,$("inpRoll").value):null;
+ const locked=!!(ex&&ex.status==="Locked"&&!isAdmin());
+ $("entryLockNotice").classList.toggle("hidden",!locked);
+ const rj=ex&&ex.status==="Rejected";$("entryRejectNotice").classList.toggle("hidden",!rj);if(rj)$("entryRejectNotice").textContent="↩️ Admin ei marks reject korechen"+(ex.remark?": "+ex.remark:"")+". Thik kore abar save korun.";
+ ["inpName","inpReg","inpPromoted"].forEach(id=>$(id).disabled=locked);
+ if(!subs.length){$("entryFormWrap").innerHTML=`<div class="empty">Ei class-e kono subject nei. Admin "Classes & Subjects" theke add korun.</div>`;$("saveBarWrap").innerHTML="";renderExtraEntry();renderTeacherView();return}
+ const U=unionComps(subs),dis=locked?"disabled":"";
+ let h1=`<th rowspan="2">Subject</th>`,h2="";
+ terms.forEach(tk=>{h1+=`<th colspan="${U.length+1}">${TERM_META[tk].title}</th>`;h2+=U.map(c=>`<th>${esc(c.n)}${c.req?" <span style='color:#b91c1c'>*</span>":""}</th>`).join("")+`<th>Tot</th>`});
+ const rows=subs.map((s,i)=>{let tds=`<td class="l">${esc(s.name)} <small>(${activeComps(s).map(c=>c.max).join("/")}=${fullOf(s)})</small></td>`;
+  terms.forEach(tk=>{const m=(ex&&ex.terms&&ex.terms[tk]&&ex.terms[tk][s.name])||{},ac=activeComps(s);
+   U.forEach(c=>{const on=ac.find(x=>x.k===c.k);tds+=on?`<td><input ${dis} class="num-inp" id="e_${tk}_${c.k}_${i}" type="number" inputmode="decimal" min="0" max="${on.max}" step="0.5" value="${filled(m[c.k])?esc(m[c.k]):""}" oninput="validateAndSum()" /></td>`:`<td style="color:#94a3b8">–</td>`});
+   tds+=`<td id="e_${tk}_tot_${i}" style="font-weight:700">0</td>`});
+  return`<tr>${tds}</tr>`}).join("");
+ $("entryFormWrap").innerHTML=`<div class="tbl-wrap"><table class="data-table"><thead><tr>${h1}</tr><tr>${h2}</tr></thead><tbody>${rows}</tbody></table></div><div style="font-size:12px;color:#475569;margin-top:4px">* = mandatory (khali thakle save hobe na). Baki gulo optional.</div><div id="entryValidationMsg" style="margin-top:8px;font-size:13px;font-weight:700"></div><div id="entrySummary" class="sum-grid"></div>`;
+ $("saveBarWrap").innerHTML=locked?`<div class="note err">🔒 Locked – edit kora jabe na.</div>`:`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button id="btnSaveMarks" type="button" class="primary big" style="flex:1">💾 Marks save koren</button><button id="btnResetMarks" type="button" class="warn big" style="flex:1">🧹 Clear / Reset</button></div>`;
+ validateAndSum();renderExtraEntry();renderTeacherView()}
+function validateAndSum(strict){const cls=$("inpClass").value,subs=db.config[cls]||[],terms=getActiveTerms(),errors=[],T={};
+ terms.forEach(tk=>{let obt=0,full=0;subs.forEach((s,i)=>{let sub=0,any=false;
+  activeComps(s).forEach(c=>{const el=$(`e_${tk}_${c.k}_${i}`);if(!el)return;el.classList.remove("inp-err");
+   if(el.value!==""){any=true;const v=Number(el.value);if(isNaN(v)||v<0||v>+c.max){el.classList.add("inp-err");errors.push(`${TERM_META[tk].label} – ${s.name} (${c.n}): 0 theke ${c.max} er moddhe din`)}else sub+=v}
+   else if(strict&&c.req&&!el.disabled){el.classList.add("inp-err");errors.push(`${TERM_META[tk].label} – ${s.name} (${c.n}): mandatory, khali rakha jabe na`)}});
+  const tc=$(`e_${tk}_tot_${i}`);if(tc)tc.textContent=sub;if(any){obt+=sub;full+=fullOf(s)}});T[tk]={obt,full}});
+ const msg=$("entryValidationMsg");if(msg){if(errors.length){msg.style.color="#b91c1c";msg.innerHTML="⚠️ "+errors.slice(0,6).map(esc).join("<br>⚠️ ")+(errors.length>6?"<br>+ aro "+(errors.length-6)+"ta":"")}else{msg.style.color="#0f766e";msg.textContent=strict?"✅ Sob mandatory marks thik ache":"✅ Marks thik ache"}}
+ const sm=$("entrySummary");if(sm){let go=0,gf=0,h="";terms.forEach(tk=>{const t=T[tk];go+=t.obt;gf+=t.full;const p=t.full?t.obt/t.full*100:0;
+  h+=`<div class="sum-box"><b>${TERM_META[tk].label}</b>Total: ${t.obt} / ${t.full}<br>Percentage: ${t.full?p.toFixed(2)+"%":"–"}<br>Grade: ${t.full?calcGrade(p):"–"}</div>`});
+  const gp=gf?go/gf*100:0;h+=`<div class="sum-box grand"><b>Grand Total</b>${go} / ${gf}<br>Percentage: ${gf?gp.toFixed(2)+"%":"–"}<br>Grade: ${gf?calcGrade(gp):"–"}<br>🏆 Rank: final print-er somoy auto hobe</div>`;sm.innerHTML=h}
+ return errors}
+function saveStudentMarks(){const errs=validateAndSum(true).concat(extraErrors());
+ if(errs.length){const m=$("entryValidationMsg");if(m){m.style.color="#b91c1c";m.innerHTML="❌ Save hoyni: "+errs.slice(0,8).map(esc).join("<br>❌ ")+(errs.length>8?"<br>+ aro "+(errs.length-8)+"ta":"")}
+  const el=document.querySelector(".inp-err");if(el)el.scrollIntoView({behavior:"smooth",block:"center"});return}
+ const cls=$("inpClass").value,year=$("inpYear").value.trim()||"2026",roll=$("inpRoll").value.trim(),name=$("inpName").value.trim();
+ if(!roll||!name){const m=$("entryValidationMsg");if(m){m.style.color="#b91c1c";m.textContent="❌ Roll No ar Student Name lagbe."}return}
+ const subs=db.config[cls]||[];if(!subs.length)return alert("Ei class-e kono subject nei.");
+ let st=findStudent(cls,year,roll);if(st&&st.status==="Locked"&&!isAdmin())return alert("Ei marks lock kora ache. Admin-ke bolun.");
+ if(st&&!isAdmin()&&currentSession.perm!=="ENTRY_AND_VIEW"&&st.enteredBy&&st.enteredBy!==currentSession.user)return alert("Ei student onno teacher dhukiyechen. Shudhu nijer entry edit korte parben.");
+ if(!st){st={cls,year,roll,name,reg:"",promoted:"",status:"Pending",enteredBy:isAdmin()?"admin":currentSession.user,enteredByName:myName(),terms:{}};db.students.push(st)}
+ st.name=name;st.reg=$("inpReg").value.trim();st.promoted=$("inpPromoted").value.trim();st.year=year;st.roll=roll;
+ if(!isAdmin()){st.status="Pending";st.enteredBy=currentSession.user;st.enteredByName=myName();st.remark=""}
+ if(!st.enteredByName)st.enteredByName=st.enteredBy==="admin"?"Admin":st.enteredBy;st.updatedAt=Date.now();st.terms=st.terms||{};
+ getActiveTerms().forEach(tk=>{st.terms[tk]={};subs.forEach((s,i)=>{const m={};activeComps(s).forEach(c=>{const el=$(`e_${tk}_${c.k}_${i}`);m[c.k]=el&&el.value!==""?+el.value:""});st.terms[tk][s.name]=m})});
+ saveExtraInputs(st);pushStudent(st);clearEntryForm();alert("✅ Marks save holo! Status: "+st.status+"\nNotun student-er jonno form ready.")}
+function statusBadge(st){const s=st.status||"Pending",c=s==="Locked"?"b-locked":s==="Rejected"?"b-rejected":"b-pending";return`<span class="badge ${c}">${s==="Locked"?"🔒 Verified & Locked":s}</span>`}
+function renderTeacherView(){const w=$("teacherViewWrap");if(!currentSession||isAdmin()){w.innerHTML="";return}
+ const all=currentSession.perm==="ENTRY_AND_VIEW",cls=$("inpClass").value,yr=$("inpYear").value.trim();
+ const mine=db.students.filter(s=>s.enteredBy===currentSession.user).sort((a,b)=>db.classes.indexOf(a.cls)-db.classes.indexOf(b.cls)||byRoll(a,b));
+ const cl=all?db.students.filter(s=>s.cls===cls&&String(s.year)===yr).sort(byRoll):[];
+ const tbl=(list,title)=>{if(!list.length)return`<h4 style="color:var(--navy);margin:16px 0 4px">${title}</h4><div class="empty">Ekhono kono entry nei.</div>`;
+  const rows=list.map(s=>{const subs=db.config[s.cls]||[],i=db.students.indexOf(s);let go=0,gf=0;
+   const tt=TERMS.map(tk=>{const t=termTotal(s,tk,subs);go+=t.obt;gf+=t.full;return`<td>${t.any?t.obt+"/"+t.full:"–"}</td>`}).join("");
+   const canEdit=s.status!=="Locked"&&(s.enteredBy===currentSession.user||all);
+   return`<tr><td>${esc(s.cls)}</td><td>${esc(s.roll)}</td><td class="l">${esc(s.name)}</td>${tt}<td>${gf?(go/gf*100).toFixed(1)+"%":"–"}</td><td>${statusBadge(s)}${s.status==="Rejected"&&s.remark?`<br><small>${esc(s.remark)}</small>`:""}</td><td><button type="button" class="${canEdit?"soft":"primary"} sm" onclick="loadStudentIntoForm(${i})">${canEdit?"👁 View / ✏ Update":"👁 View"}</button></td></tr>`}).join("");
+  return`<h4 style="color:var(--navy);margin:16px 0 4px">${title}</h4><div class="tbl-wrap"><table class="data-table"><thead><tr><th>Class</th><th>Roll</th><th>Name</th><th>1st</th><th>2nd</th><th>Annual</th><th>%</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table></div>`};
+ w.innerHTML=tbl(mine,"📋 Amar pathano result")+(all?tbl(cl,"👥 "+esc(cls)+" – shob student ("+esc(yr)+")"):"")}
+
+/* ========== VERIFY (ADMIN) ========== */
+function filteredVerifyList(){const c=$("verClassFilter").value,s=$("verStatusFilter").value,t=$("verTeacherFilter").value;
+ return db.students.filter(st=>(c==="ALL"||st.cls===c)&&(s==="ALL"||(st.status||"Pending")===s)&&(t==="ALL"||st.enteredBy===t)).sort((a,b)=>db.classes.indexOf(a.cls)-db.classes.indexOf(b.cls)||String(a.year).localeCompare(String(b.year))||byRoll(a,b))}
+function renderVerifyTable(){const tf=$("verTeacherFilter"),pv=tf.value||"ALL",names={};db.students.forEach(s=>{if(s.enteredBy)names[s.enteredBy]=s.enteredByName||s.enteredBy});
+ tf.innerHTML=`<option value="ALL">All teachers</option>`+Object.keys(names).map(k=>`<option value="${esc(k)}">${esc(names[k])}</option>`).join("");tf.value=names[pv]||pv==="ALL"?pv:"ALL";
+ const list=filteredVerifyList();if(!list.length){$("verifyTableWrap").innerHTML=`<div class="empty"><svg><use href="#owl"/></svg>Kono record nei. Teacher-ra marks dile ekhane dekhabe.</div>`;return}
+ const rows=list.map(st=>{const i=db.students.indexOf(st),subs=db.config[st.cls]||[],tt=TERMS.map(tk=>{const t=termTotal(st,tk,subs);return`<td>${t.any?t.obt+"/"+t.full:"–"}</td>`}).join("");
+  return`<tr><td class="l">${esc(st.name)}</td><td>${esc(st.cls)}</td><td>${esc(st.year)}</td><td>${esc(st.roll)}</td><td><b>👩‍🏫 ${esc(st.enteredByName||st.enteredBy||"–")}</b></td>${tt}<td>${statusBadge(st)}</td>
+  <td><div class="row-btns"><button type="button" class="primary sm" onclick="showStudentModal(${i})">👁 View & Verify</button><button type="button" class="soft sm" onclick="loadStudentIntoForm(${i})">✏ Edit</button><button type="button" class="danger sm" onclick="deleteStudent(${i})">Del</button></div></td></tr>`}).join("");
+ $("verifyTableWrap").innerHTML=`<table class="data-table"><thead><tr><th>Student</th><th>Class</th><th>Year</th><th>Roll</th><th>Submitted by (Teacher)</th><th>1st</th><th>2nd</th><th>Annual</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table>`}
+function showStudentModal(i){const st=db.students[i];if(!st)return;const subs=db.config[st.cls]||[];
+ const rows=subs.map(s=>{const ac=activeComps(s);return`<tr><td class="l">${esc(s.name)} <small>(${fullOf(s)})</small></td>${TERMS.map(tk=>{const m=(st.terms&&st.terms[tk]&&st.terms[tk][s.name])||{},has=ac.some(c=>filled(m[c.k]));
+   return`<td>${has?ac.reduce((a,c)=>a+num(m[c.k]),0)+` <small>(${ac.map(c=>esc(c.n)+" "+(filled(m[c.k])?m[c.k]:"-")).join(" / ")})</small>`:"–"}</td>`}).join("")}</tr>`}).join("");
+ let go=0,gf=0;const tot=TERMS.map(tk=>{const t=termTotal(st,tk,subs);go+=t.obt;gf+=t.full;return t});
+ const trow=(lbl,fn)=>`<tr style="background:#fff4c2;font-weight:700"><td class="l">${lbl}</td>${tot.map(fn).join("")}</tr>`;
+ $("modalBody").innerHTML=`<h4>👁 ${esc(st.name)} – ${esc(st.cls)}, Roll ${esc(st.roll)} (${esc(st.year)})</h4>
+ <div style="font-size:13px;margin-bottom:6px">Submitted by: <b>${esc(st.enteredByName||st.enteredBy||"–")}</b> • Reg: ${esc(st.reg||"–")} • Promoted: ${esc(st.promoted||"–")} • ${statusBadge(st)}${st.remark?`<br>Remark: ${esc(st.remark)}`:""}</div>
+ <div class="tbl-wrap"><table class="data-table"><thead><tr><th>Subject</th><th>1st Term</th><th>2nd Term</th><th>Annual</th></tr></thead><tbody>${rows}
+ ${trow("Total",t=>`<td>${t.any?t.obt+" / "+t.full:"–"}</td>`)}${trow("Percentage",t=>`<td>${t.full?(t.obt/t.full*100).toFixed(2)+"%":"–"}</td>`)}${trow("Grade",t=>`<td>${t.full?calcGrade(t.obt/t.full*100):"–"}</td>`)}</tbody></table></div>
+ <div class="note" style="margin-top:8px"><b>Grand Total:</b> ${gf?go+" / "+gf+" • "+(go/gf*100).toFixed(2)+"% • Grade "+calcGrade(go/gf*100):"–"} <small>(Rank final print-e)</small></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="success" onclick="setStudentStatus(${i},'Locked')">✅ Verify & Lock</button><button type="button" class="warn" onclick="rejectStudent(${i})">↩ Reject</button><button type="button" class="soft" onclick="closeModal();loadStudentIntoForm(${i})">✏ Edit marks</button><button type="button" onclick="closeModal()">Close</button></div>`;
+ $("modalBack").classList.remove("hidden")}
+function closeModal(){$("modalBack").classList.add("hidden")}
+function setStudentStatus(i,status,remark){const st=db.students[i];if(!st)return;st.status=status;st.remark=remark||"";st.verifiedBy=status==="Locked"?"Admin":"";st.updatedAt=Date.now();pushStudent(st);closeModal();renderVerifyTable()}
+function rejectStudent(i){const r=prompt("Reject-er karon likhun (teacher dekhte pabe):","");if(r===null)return;setStudentStatus(i,"Rejected",r.trim())}
+function lockAllFiltered(){const l=filteredVerifyList().filter(s=>(s.status||"Pending")==="Pending");if(!l.length)return alert("Lock korar moto Pending record nei.");if(!confirm(l.length+" ta record na dekhei lock korben?"))return;l.forEach(s=>{s.status="Locked";s.verifiedBy="Admin";pushStudent(s)});renderVerifyTable()}
+function deleteStudent(i){const st=db.students[i];if(!st||!confirm(`${st.name} (${st.cls}, Roll ${st.roll}) er record delete korben?`))return;db.students.splice(i,1);pushSheet({action:"DELETE_STUDENT",key:keyOf(st)});renderVerifyTable()}
+
+/* ========== CLASSES & SUBJECTS ========== */
+function addClass(){const n=$("newClassName").value.trim();if(!n)return alert("Class-er naam din.");if(db.classes.some(c=>c.toLowerCase()===n.toLowerCase()))return alert("Ei class age theke ache.");
+ db.classes.push(n);db.config[n]=defaultClassSubjects();$("newClassName").value="";populateClassSelects();$("setupClass").value=n;renderSetupTable();pushMeta()}
+function deleteClass(){const c=$("setupClass").value;if(!c)return;const n=db.students.filter(s=>s.cls===c).length;
+ if(n)return alert(`"${c}"-e ${n} jon student-er data ache. Age Verify tab theke tader delete korun.`);if(db.classes.length<=1)return alert("Kompokkhe ekta class thakte hobe.");
+ if(!confirm(`"${c}" class puro delete korben?`))return;db.classes=db.classes.filter(x=>x!==c);delete db.config[c];populateClassSelects();renderSetupTable();pushMeta()}
+function renderSetupTable(){const cls=$("setupClass").value,subs=db.config[cls]||(db.config[cls]=[]);
+ const rows=subs.map((s,i)=>{const cs=compsOf(s).map((c,j)=>`<span style="display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap;background:${c.on?"#e0f2fe":"#f1f5f9"};border-radius:10px;padding:4px 6px;margin:2px"><input type="checkbox" data-si="${i}" data-cc="${j}" data-cf="on" ${c.on?"checked":""} title="On / Off"><input type="text" data-si="${i}" data-cc="${j}" data-cf="n" value="${esc(c.n)}" style="width:110px;padding:3px 5px"><input type="number" min="0" data-si="${i}" data-cc="${j}" data-cf="max" value="${c.max}" style="width:64px;padding:3px 5px"><label style="font-size:12px;display:flex;gap:2px;align-items:center" title="Mandatory: entry-te khali dile save hobe na"><input type="checkbox" data-si="${i}" data-cc="${j}" data-cf="req" ${c.req?"checked":""}>* required</label><button type="button" class="danger sm" data-act="cdel" data-si="${i}" data-cc="${j}">✕</button></span>`).join("");
+  return`<tr data-row="${i}"><td style="white-space:nowrap;vertical-align:top"><span class="drag-handle" draggable="true" data-dr="${i}" title="Mouse diye drag kore sajan" style="cursor:grab;font-size:20px;padding:0 6px;user-select:none">☰</span><div style="display:flex;gap:4px;margin-top:4px"><button type="button" class="soft sm" data-act="mup" data-si="${i}" ${i===0?"disabled":""}>↑</button><button type="button" class="soft sm" data-act="mdown" data-si="${i}" ${i===subs.length-1?"disabled":""}>↓</button></div></td><td style="vertical-align:top"><input type="text" data-si="${i}" data-sf="name" value="${esc(s.name)}" style="min-width:140px"></td><td style="text-align:left">${cs}<br><button type="button" class="soft sm" style="margin-top:4px" data-act="cadd" data-si="${i}">＋ Component</button></td><td style="font-weight:700;vertical-align:top">${fullOf(s)}</td><td style="vertical-align:top"><button type="button" class="danger sm" data-act="sdel" data-si="${i}">✕</button></td></tr>`}).join("");
+ $("setupTableWrap").innerHTML=`<div class="tbl-wrap"><table class="data-table"><thead><tr><th>Order</th><th>Subject</th><th>Components (on/off, naam, max, required)</th><th>Full</th><th>Del</th></tr></thead><tbody>${rows||'<tr><td colspan="5">Kono subject nei.</td></tr>'}</tbody></table></div>`}
+function setupEdit(){}
+function addSetupRow(){const cls=$("setupClass").value,l=db.config[cls]||(db.config[cls]=[]);
+ const typed=$("nsName")?$("nsName").value.trim():"";let n=typed||"New Subject",k=2;
+ if(typed&&l.some(x=>x.name===n))return alert("Ei naame subject age theke ache.");
+ while(!typed&&l.some(x=>x.name===n))n="New Subject "+(k++);
+ const raw=($("nsComps")&&$("nsComps").value.trim())||"Written:80, Oral:10, Assignment:10";
+ const comps=raw.split(",").map(x=>x.trim()).filter(Boolean).map(x=>{const[nm,mx]=x.split(":");const name=(nm||"").trim(),lo=name.toLowerCase(),key=lo==="written"?"w":lo==="oral"?"o":lo==="assignment"?"a":"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);return{k:key,n:name||"Component",max:Math.max(0,+(mx||0)||0),on:true}}).filter(c=>c.max>0);
+ if(!comps.length)return alert("Component format: Written:80, Oral:10");
+ const used={};comps.forEach(c=>{if(used[c.k])c.k="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);used[c.k]=1});
+ const s={name:n,comps};s.full=fullOf(s);l.push(s);
+ if($("nsName"))$("nsName").value="";if($("nsComps"))$("nsComps").value="";saveLocal();renderSetupTable()}
+function removeSetupRow(i){const cls=$("setupClass").value,s=db.config[cls][i];if(!confirm(`"${s.name}" subject delete korben?`))return;db.config[cls].splice(i,1);saveLocal();renderSetupTable()}
+function copySetupToAll(){const cls=$("setupClass").value;if(!confirm(`${cls}-er subject list shob class-e copy korben?`))return;db.classes.forEach(c=>{if(c!==cls)db.config[c]=JSON.parse(JSON.stringify(db.config[cls]))});saveLocal();alert("Copy holo. Sheet-e pathate Save chapun.")}
+function saveSetupConfig(){pushMeta();alert("✅ Classes & subjects save holo!")}
+
+/* ========== TEACHERS ========== */
+function resetTeacherForm(){editingTeacher=null;["tName","tUser","tPass"].forEach(id=>$(id).value="");$("tUser").disabled=false;$("tPerm").value="ENTRY_ONLY";$("btnTeacherSave").textContent="+ Create teacher";$("btnTeacherCancel").classList.add("hidden")}
+function editTeacher(i){const t=db.teachers[i];if(!t)return;editingTeacher=t.user;$("tName").value=t.name;$("tUser").value=t.user;$("tUser").disabled=true;$("tPass").value=t.pass;$("tPerm").value=t.perm||"ENTRY_ONLY";
+ $("btnTeacherSave").textContent="💾 Update teacher";$("btnTeacherCancel").classList.remove("hidden");$("tName").focus()}
+function saveTeacher(){const name=$("tName").value.trim(),user=$("tUser").value.trim(),pass=$("tPass").value.trim(),perm=$("tPerm").value;
+ if(!name||!user||!pass)return alert("Shob ghor puron korun.");if(pass.length<4)return alert("Password kompokkhe 4 character.");if(user===db.admin.id)return alert("Ei User ID admin-er.");
+ if(!editingTeacher&&db.teachers.some(t=>t.user===user))return alert("Ei User ID age theke ache. Edit korte list-er Edit button chapun.");
+ if(editingTeacher){const t=db.teachers.find(x=>x.user===editingTeacher);if(t){t.name=name;t.pass=pass;t.perm=perm;db.students.forEach(s=>{if(s.enteredBy===t.user&&s.enteredByName!==name){s.enteredByName=name;pushStudent(s)}})}}
+ else db.teachers.push({name,user,pass,perm});pushMeta();resetTeacherForm();renderTeacherList()}
+function shareLink(){const b=location.protocol==="file:"?"(ei file-ta GitHub Pages-e host korun)":location.origin+location.pathname;return db.sheetUrl&&location.protocol!=="file:"?`${b}?api=${encodeURIComponent(db.sheetUrl)}`:b}
+function renderTeacherList(){const link=shareLink();
+ const rows=db.teachers.map((t,i)=>{const wa=encodeURIComponent(`Rising Academy Portal\nLink: ${link}\nUser ID: ${t.user}\nPassword: ${t.pass}`);
+  return`<tr><td class="l">${esc(t.name)}</td><td><b>${esc(t.user)}</b></td><td>${esc(t.pass)}</td><td>${t.perm==="ENTRY_AND_VIEW"?"Entry + View":"Entry only"}</td><td><div class="row-btns"><button type="button" class="warn sm" onclick="editTeacher(${i})">✏ Edit / Update</button><a href="https://wa.me/?text=${wa}" target="_blank" rel="noopener"><button type="button" class="success sm">WhatsApp</button></a><button type="button" class="danger sm" onclick="deleteTeacher(${i})">Del</button></div></td></tr>`}).join("");
+ $("teacherListWrap").innerHTML=(db.sheetUrl?"":`<div class="note">⚠️ Sheet URL deya nei – teacher-ra onno phone theke login korte parben na.</div>`)+`<table class="data-table"><thead><tr><th>Name</th><th>User ID</th><th>Password</th><th>Permission</th><th>Action</th></tr></thead><tbody>${rows||'<tr><td colspan="5">Kono teacher add kora hoyni.</td></tr>'}</tbody></table>`}
+function deleteTeacher(i){const t=db.teachers[i];if(!t||!confirm(`${t.name}-er login delete korben?`))return;db.teachers.splice(i,1);pushMeta();renderTeacherList()}
+function updateAdminCredentials(){const nid=$("newAdminId").value.trim(),np=$("newAdminPass").value.trim();if(!nid||!np)return alert("Admin ID ar Password din.");if(np.length<6)return alert("Admin password kompokkhe 6 character.");
+ if(db.teachers.some(t=>t.user===nid))return alert("Ei ID ekjon teacher-er.");db.admin={id:nid,pass:np};currentSession.user=nid;pushMeta();$("newAdminPass").value="";alert("✅ Admin login update holo.")}
+
+/* ========== DESIGNER ========== */
+let designCls="__default__";const curD=()=>{const L=designCls!=="__default__"&&db.design.locks&&db.design.locks[designCls+"|"+designDoc];return L||db.design.docs[designDoc]};
+const getPath=(o,p)=>p.split(".").reduce((a,k)=>a&&a[k],o);
+function setPath(o,p,v){const k=p.split(".");let a=o;k.slice(0,-1).forEach(x=>a=a[x]);a[k[k.length-1]]=v}
+function renderDesignForm(){const D=curD(),M=DOC_META[designDoc],A=db.design.assets;
+ const F=(p,l,t,a,b)=>{const v=getPath(D,p);let i;
+  if(t==="sel")i=`<select data-p="${p}">${a.map(([x,y])=>`<option value="${esc(x)}"${String(x)===String(v)?" selected":""}>${esc(y)}</option>`).join("")}</select>`;
+  else if(t==="num")i=`<input type="number" data-p="${p}" data-t="num" min="${a}" max="${b}" value="${esc(v)}">`;
+  else if(t==="col")i=`<input type="color" data-p="${p}" value="${esc(v)}">`;
+  else if(t==="area")i=`<textarea data-p="${p}" rows="4">${esc(v)}</textarea>`;
+  else if(t==="chk")return`<label class="chk"><input type="checkbox" data-p="${p}" ${v?"checked":""}> ${esc(l)}</label>`;
+  else i=`<input type="text" data-p="${p}" value="${esc(v)}">`;return`<div><label>${esc(l)}</label>${i}</div>`};
+ const sec=(t,body,open)=>`<details class="sec"${open?" open":""}><summary>${t}</summary><div class="grid-3">${body}</div></details>`;
+ const yn=[["no","No"],["yes","Yes"]];
+ const bgThumb=A["bg_"+designDoc]?`<img class="asset-prev" src="${A["bg_"+designDoc]}" alt="">`:"";
+ let h=sec("📐 Page & A4 fit",F("orient","Orientation","sel",[["portrait","Portrait (lamba)"],["landscape","Landscape (chaura)"]])+F("margin","Page margin (mm)","num",0,30)+F("fit","A4-te fit","sel",[["auto","Auto – puro A4 bhore dibe (choto→boro, boro→choto)"],["manual","Manual scale"],["actual","Actual size (100%)"]])+F("scale","Manual scale %","num",30,300)+(designDoc==="admit"?F("perPage","Cards per A4 page","sel",[[1,"1 (puro page)"],[2,"2"]]):""),true);
+ h+=sec("🔤 Font & colors",F("font","Font","sel",FONTS)+F("weight","Font weight","sel",[["normal","Normal"],["bold","Bold"]])+F("italic","Font style","sel",[["normal","Normal"],["italic","Italic"]])+F("size","Base font size (px)","num",8,30)+F("align","Subject alignment","sel",[["left","Left"],["center","Center"],["right","Right"]])+F("pad","Inner padding (px)","num",0,60)+F("textColor","Text color","col")+F("head","Header / heading color","col")+F("table","Table / accent color","col")+F("cardBg","Card background color","col"));
+ h+=sec("🖼 Border style",F("border.style","Border style","sel",[["solid","Solid"],["double","Double"],["dashed","Dashed"],["dotted","Dotted"],["groove","Groove"],["ridge","Ridge"],["inset","Inset"],["outset","Outset"],["none","None"]])+F("border.width","Border width (px)","num",0,30)+F("border.color","Border color","col")+F("border.radius","Corner radius (px)","num",0,60)+F("border.inner","Inner second border","sel",yn)+F("border.innerColor","Inner border color","col")+F("border.gap","Inner border gap (px)","num",0,30));
+ h+=sec("🌄 Background image & graphics",`<div><label>Background image</label><input type="file" accept="image/*" onchange="uploadAsset('bg_${designDoc}',this)">${bgThumb}<button type="button" class="soft sm" style="margin-top:4px" onclick="clearAsset('bg_${designDoc}')">Remove</button></div>`+F("bgFit","Image fit","sel",[["cover","Cover (puro bhore)"],["contain","Contain"],["repeat","Repeat (tile)"]])+F("bgOpacity","Image strength %","num",0,100)+F("pattern","Graphic pattern","sel",[["none","None"],["dots","Dots"],["lines","Diagonal lines"],["grid","Grid (khata)"],["stars","Stars"],["waves","Waves"]])+F("patternColor","Pattern color","col")+F("patternOpacity","Pattern strength %","num",0,100));
+ h+=sec("🏫 Logo & Seal (shob document-e)",`<div><label>School logo</label><input type="file" accept="image/*" onchange="uploadAsset('logo',this)">${A.logo?`<img class="asset-prev" src="${A.logo}" alt="">`:""}<button type="button" class="soft sm" style="margin-top:4px" onclick="clearAsset('logo')">Remove</button></div><div><label>Office seal (guardian-er jaega)</label><input type="file" accept="image/*" onchange="uploadAsset('office',this)">${A.office?`<img class="asset-prev" src="${A.office}" alt="">`:""}<button type="button" class="soft sm" style="margin-top:4px" onclick="clearAsset('office')">Remove</button></div><div><label>Principal seal / signature</label><input type="file" accept="image/*" onchange="uploadAsset('seal',this)">${A.seal?`<img class="asset-prev" src="${A.seal}" alt="">`:""}<button type="button" class="soft sm" style="margin-top:4px" onclick="clearAsset('seal')">Remove</button></div>`);
+ h+=(designDoc==="result"?tablesSectionHTML():"")+layoutSectionHTML()+sec("✅ Kon kon ongsho dekhabe",M.toggles.map(t=>F("show."+t[0],t[1],"chk")).join(""));
+ h+=sec("✏️ Proti ta lekha edit korun (khali rakhle hide hobe)",M.texts.map(t=>F("text."+t[0],t[1],t[3]?"area":"txt")).join(""),true);
+ $("designForm").innerHTML=lockBarHTML()+zoomBarHTML()+h;$("desDoc").value=designDoc}
+function onDesignEvent(e){const el=e.target;if(el.dataset&&el.dataset.tbl){const[k,r]=el.dataset.tbl.split("|");toggleTable(k,r,el.checked);return}if(el.id==="desCls"){designCls=el.value;renderDesignForm();renderDesignPreview();return}
+ if(el.type==="file"&&el.dataset.lid){if(e.type==="change")layoutUpload(el);return}
+ if(el.dataset&&el.dataset.lid){const v=el.type==="checkbox"?el.checked:el.type==="number"?+el.value:el.value;layoutSet(el.dataset.lid,el.dataset.lp,v);return}
+ const p=el.dataset&&el.dataset.p;if(!p)return;
+ if(p==="mode"&&el.value==="free"){const D0=curD();if(!(D0.layout&&D0.layout.length))D0.layout=layoutDefault(designDoc,D0);setTimeout(renderDesignForm,0)}
+ if(p==="mode"&&el.value!=="free")setTimeout(renderDesignForm,0);let v;
+ if(el.type==="checkbox")v=el.checked;else if(el.dataset.t==="num"||(el.tagName==="SELECT"&&/^(perPage)$/.test(p)))v=Number(el.value);else v=el.value;
+ setPath(curD(),p,v);saveLocal();clearTimeout(dTimer);dTimer=setTimeout(renderDesignPreview,e.type==="input"?250:0)}
+function resetDoc(){if(!confirm("Ei document-er shob design default-e phirbe. Thik ache?"))return;if(designCls!=="__default__"&&db.design.locks&&db.design.locks[designCls+"|"+designDoc])db.design.locks[designCls+"|"+designDoc]=defaultDoc(designDoc);else db.design.docs[designDoc]=defaultDoc(designDoc);saveLocal();renderDesignForm();renderDesignPreview()}
+function saveDesignToCloud(){saveLocal();pushMeta();alert("✅ Design save holo!")}
+function compressImage(file,maxDim,limit,wantPng){return new Promise((res,rej)=>{const rd=new FileReader();rd.onerror=rej;rd.onload=e=>{const img=new Image();img.onerror=rej;img.onload=()=>{
+ for(const dm of[1,.8,.6,.45,.3]){const sc=Math.min(1,maxDim*dm/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
+  const g=c.getContext("2d");if(wantPng){g.drawImage(img,0,0,c.width,c.height);const p2=c.toDataURL("image/png");if(p2.length<=limit)return res(p2);g.clearRect(0,0,c.width,c.height)}
+  g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);for(const q of[.85,.7,.55,.4]){const d=c.toDataURL("image/jpeg",q);if(d.length<=limit)return res(d)}}rej(new Error("too big"))};img.src=e.target.result};rd.readAsDataURL(file)})}
+function uploadAsset(key,inp){const f=inp.files&&inp.files[0];if(!f)return;const isBg=key.startsWith("bg_");
+ compressImage(f,isBg?1000:260,44000,!isBg).then(d=>{db.design.assets[key]=d;saveLocal();renderDesignForm();renderDesignPreview();alert("✅ Upload holo. Sheet-e rakhte 'Save design' chapun.")}).catch(()=>alert("Image-ta use kora gelo na. Onno JPG/PNG din."))}
+function clearAsset(key){db.design.assets[key]="";saveLocal();renderDesignForm();renderDesignPreview()}
+
+/* ========== DOCUMENT ENGINE ========== */
+function fill(s,c){return esc(s).replace(/\{(\w+)\}/g,(m,k)=>c&&c[k]!==undefined?esc(c[k]):m)}
+const fillBr=(s,c)=>fill(s,c).replace(/\n/g,"<br>");
+function patternCss(D){const c=D.patternColor,svg=s=>`background-image:url(data:image/svg+xml,${encodeURIComponent(s).replace(/'/g,"%27")})`;
+ switch(D.pattern){case"dots":return`background-image:radial-gradient(${c} 1.6px,transparent 1.8px);background-size:16px 16px`;
+  case"lines":return`background-image:repeating-linear-gradient(45deg,${c} 0 1px,transparent 1px 10px)`;
+  case"grid":return`background-image:linear-gradient(${c} 1px,transparent 1px),linear-gradient(90deg,${c} 1px,transparent 1px);background-size:20px 20px`;
+  case"stars":return svg(`<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><polygon points='22,8 25,17 34,17 27,23 30,32 22,26 14,32 17,23 10,17 19,17' fill='${c}'/></svg>`)+";background-size:44px 44px";
+  case"waves":return svg(`<svg xmlns='http://www.w3.org/2000/svg' width='40' height='20'><path d='M0 10 Q10 0 20 10 T40 10' fill='none' stroke='${c}' stroke-width='1.3'/></svg>`)+";background-size:40px 20px";
+  default:return""}}
+function cardStyle(D){const b=D.border;return`--f:${D.font};--fs:${D.size}px;--wt:${D.weight};--it:${D.italic};--al:${D.align};--pad:${D.pad}px;--head:${D.head};--tbl:${D.table};--ice:${lighten(D.table,.78)};--icel:${lighten(D.table,.92)};--tc:${D.textColor};background-color:${D.cardBg};`+
+ (b.style!=="none"&&b.width>0?`border:${b.width}px ${b.style} ${b.color};border-radius:${b.radius}px;`:`border:0;border-radius:${b.radius}px;`)}
+function bgLayers(D,A,doc){let h="";const bg=A["bg_"+doc];
+ if(bg)h+=`<div class="rc-bgimg" style="background-image:url(${bg});background-size:${D.bgFit==="repeat"?"auto":D.bgFit};background-repeat:${D.bgFit==="repeat"?"repeat":"no-repeat"};background-position:center;opacity:${D.bgOpacity/100}"></div>`;
+ if(D.pattern!=="none")h+=`<div class="rc-pat" style="${patternCss(D)};opacity:${D.patternOpacity/100}"></div>`;
+ if(D.border.inner==="yes"){const g=+D.border.gap||0;h+=`<div class="rc-inner" style="top:${g}px;left:${g}px;right:${g}px;bottom:${g}px;border:1.5px solid ${D.border.innerColor};border-radius:${Math.max(0,D.border.radius-g)}px"></div>`}return h}
+function fitCard(card){const sc=card.querySelector(".rc-scaler");if(!sc)return;const cw=+card.dataset.iw||card.clientWidth,ch=+card.dataset.ih||card.clientHeight;if(!cw||!ch)return;if(card.dataset.free==="1"){const s=card.dataset.fit==="manual"?Math.max(.2,(+card.dataset.scale||100)/100):1;card.dataset.computed=s;sc.style.padding="0";sc.style.width=cw+"px";sc.style.height=ch+"px";sc.style.left=((cw-cw*s)/2)+"px";sc.style.top=((ch-ch*s)/2)+"px";sc.style.transform=`scale(${s})`;return}const mode=card.dataset.fit;
+ const fits=s=>{sc.style.transform="none";sc.style.width=(cw/s)+"px";sc.style.height="auto";return sc.scrollHeight*s<=ch&&sc.scrollWidth<=Math.ceil(cw/s)+1};let s=1;
+ if(mode==="manual")s=Math.max(.2,(+card.dataset.scale||100)/100);else if(mode==="auto"){let lo=.3,hi=3.2;for(let i=0;i<18;i++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}s=lo}
+ card.dataset.computed=s;sc.style.width=(cw/s)+"px";sc.style.height=(ch/s)+"px";sc.style.transform=`scale(${s})`}
+function zoomPages(t){const avail=t.clientWidth-8;t.querySelectorAll(".rc-page").forEach(p=>{p.style.zoom="1";const w=parseFloat(p.style.width);p.style.zoom=avail>100?Math.min(1,avail/w):1})}
+function renderPages(doc,entries,target,Dov){const D=Dov||effDoc(doc,entries[0]?entries[0].cls:null),A=db.design.assets,land=D.orient==="landscape",PW=land?1123:794,PH=land?794:1123,per=doc==="admit"&&D.mode!=="free"?(+D.perPage||1):1,pm=D.mode==="free"?0:Math.round((+D.margin||0)*3.78);let out="";
+ for(let i=0;i<entries.length;i+=per){const ch=entries.slice(i,i+per);
+  out+=`<div class="rc-page${land?" land":""}" data-filename="${esc(ch[0].filename)}" style="width:${PW}px;height:${PH}px;padding:${pm}px;gap:${pm}px">${ch.map(e=>`<div class="rc-cell"><div class="rc-card" data-free="${D.mode==="free"?1:0}" data-fit="${D.fit}" data-scale="${D.scale}" data-iw="${PW-2*pm}" data-ih="${Math.floor((PH-2*pm-(per-1)*pm)/per)}" style="${cardStyle(D)}">${bgLayers(D,A,doc)}<div class="rc-scaler">${e.html}</div></div></div>`).join("")}</div>`}
+ target.innerHTML=out;target.querySelectorAll(".rc-card").forEach(fitCard);zoomPages(target);
+ if(target.id==="printPreviewArea")$("pageStyle").textContent=`@page{size:A4 ${D.orient};margin:0}`}
+function hdr(D,A,ctx,meta){const S=D.show,T=k=>fillBr(D.text[k]||"",ctx);
+ return`<div class="rc-top">${S.logo?`<div class="rc-logo">${A.logo?`<img src="${A.logo}" alt="">`:"<span>RA</span><small>2008</small>"}</div>`:`<div class="rc-logo-sp"></div>`}<div class="rc-center"><div class="rc-name">${T("schoolName")}</div><div class="rc-sub">${T("subTitle")}</div><div class="rc-addr">${T("address")}</div></div>${meta?`<div class="rc-meta">${T("meta1")}<br>${T("meta2")}</div>`:`<div class="rc-logo-sp"></div>`}</div>`}
+function sigBlock(D,A,keys,map){const S=D.show;if(!S.sign)return"";return keys.map((k,i)=>{const mp=(map||{})[i],img=mp&&S[mp[1]]?A[mp[0]]:"";const seal=img?`<img class="rc-seal-img" src="${img}" alt="">`:"";return`<div class="rc-sig">${seal}<div class="rc-sig-line ${seal?"has-seal":""}">${fillBr(D.text[k]||"")}</div></div>`}).join("")}
+function resultHTML(st,rk,terms,subs,D,A,ctx){const S=D.show,T=k=>fillBr(D.text[k]||"",ctx);
+ let h=(S.watermark&&D.text.watermark?`<div class="rc-watermark">${T("watermark")}</div>`:"")+hdr(D,A,ctx,true);
+ if(S.studentBox)h+=`<table class="rc-student-box"><tr><td class="rc-lbl">${T("lName")}</td><td>${esc(st.name)}</td><td class="rc-lbl">${T("lRoll")}</td><td>${esc(st.roll)}</td></tr><tr><td class="rc-lbl">${T("lClass")}</td><td>${esc(st.cls)}</td><td class="rc-lbl">${T("lReg")}</td><td>${esc(st.reg||"–")}</td></tr></table>`;
+ if(S.banner)h+=`<div class="rc-banner">${T("banner")}</div>`;
+ terms.forEach(tk=>{h+=tk.startsWith("x:")?extraTableHTML(tk.slice(2),st,D):termTableHTML(tk,st,subs,D,{comps:!!S.woa,grade:!!S.gradeCol})});
+ if(S.glance){const has=rk&&rk.f>0,n=3+(S.rank?1:0);h+=`<div class="rc-glance-title">${T("glanceTitle")}</div><table class="rc-glance-table"><tr><td class="rc-lbl">${T("lGrand")}</td><td class="rc-val">${has?rk.o+" / "+rk.f:"–"}</td><td class="rc-lbl">${T("lPct")}</td><td class="rc-val">${has?rk.pct.toFixed(2)+"%":"–"}</td><td class="rc-lbl">${T("lGrade")}</td><td class="rc-val">${has?calcGrade(rk.pct):"–"}</td>${S.rank?`<td class="rc-lbl">${T("lRank")}</td><td class="rc-val">${rk&&rk.rank?rk.rank:"–"}</td>`:""}</tr>${S.promoted?`<tr><td class="rc-lbl" colspan="2">${T("lPromoted")}</td><td class="rc-val" colspan="${n*2-2}">${esc(st.promoted||"–")}</td></tr>`:""}</table>`}
+ const f=(S.scale?`<div class="rc-scale">${T("scaleText")}</div>`:"")+sigBlock(D,A,["sig1","sig2","sig3"],{1:["office","officeSeal"],2:["seal","seal"]});if(f)h+=`<div class="rc-footer">${f}</div>`;return h}
+function admitHTML(st,D,A,ctx){const S=D.show,ex=st.extra||{},T=k=>fillBr(D.text[k]||"",ctx);let h=hdr(D,A,ctx,false)+`<div class="rc-banner big">${T("title")}</div><div class="rc-examline">${T("exam")}</div>`;
+ h+=`<div class="adm-row"><table class="adm-table"><tr><th>${T("lName")}</th><td>${esc(st.name)}</td></tr><tr><th>${T("lRoll")}</th><td>${esc(st.roll)}</td></tr><tr><th>${T("lClass")}</th><td>${esc(st.cls)}</td></tr><tr><th>${T("lReg")}</th><td>${esc(st.reg||"–")}</td></tr><tr><th>${T("lFather")}</th><td>${esc(ex.father||"–")}</td></tr><tr><th>${T("lDob")}</th><td>${esc(ex.dob||"–")}</td></tr><tr><th>${T("lVenue")}</th><td>${ex.venue?esc(ex.venue):T("venue")}</td></tr></table>${S.photo?(ex.photo?`<div class="adm-photo has-img"><img src="${ex.photo}" alt=""></div>`:`<div class="adm-photo">${T("photo")}</div>`):""}</div>`;
+ if(S.schedule){const rows=(D.text.schedule||"").split("\n").filter(x=>x.trim()).map(l=>`<tr>${l.split("|").map(c=>`<td>${esc(c.trim())}</td>`).join("")}</tr>`).join(""),hd=(D.text.schedHead||"").split("|").map(c=>`<th>${esc(c.trim())}</th>`).join("");h+=`<table class="adm-table adm-sched"><thead><tr>${hd}</tr></thead><tbody>${rows}</tbody></table>`}
+ if(S.instr)h+=`<div class="adm-instr"><b>${T("instrTitle")}</b><br>${T("instr")}</div>`;
+ const f=sigBlock(D,A,["sig1","sig2"],{1:["seal","seal"]});if(f)h+=`<div class="rc-footer">${f}</div>`;return h}
+function certHTML(st,D,A,ctx){const S=D.show,T=k=>fillBr(D.text[k]||"",ctx);let h=S.watermark&&D.text.watermark?`<div class="rc-watermark">${T("watermark")}</div>`:"";
+ h+=`<div class="ct-head">${S.logo&&A.logo?`<img class="ct-logo" src="${A.logo}" alt="">`:""}<div class="rc-name">${T("schoolName")}</div><div class="rc-addr">${T("address")}</div></div>`;
+ h+=`<div class="ct-mid"><div class="ct-title">${T("title")}</div><div class="ct-pres">${T("presented")}</div><div class="ct-name">${esc(st.name)}</div><div class="ct-body">${T("body")}</div></div>`;
+ const dt=D.text.dateVal||new Date().toLocaleDateString("en-GB"),dateBlk=S.date?`<div class="rc-sig"><div style="font-weight:600;color:#000">${esc(dt)}</div><div class="rc-sig-line" style="margin-top:2px">${T("dateLbl")}</div></div>`:"";
+ const sg=S.sign?sigBlock(D,A,["sig1","sig2"],{1:["seal","seal"]}):"";if(dateBlk||sg)h+=`<div class="rc-footer">${dateBlk}${sg}</div>`;return h}
+
+/* ranks & contexts */
+function lockedFor(cls,y){return db.students.filter(s=>s.cls===cls&&String(s.year)===String(y).trim()&&s.status==="Locked")}
+function studentsFor(cls,y){return db.students.filter(s=>s.cls===cls&&String(s.year)===String(y).trim())}
+function calcRk(st,subs,terms){let o=0,f=0;terms.forEach(tk=>{const t=termTotal(st,tk,subs);o+=t.obt;f+=t.full});return{st,o,f,pct:f?o/f*100:0}}
+function rankMap(cls,year,terms){const subs=db.config[cls]||[],arr=lockedFor(cls,year).map(s=>calcRk(s,subs,terms)).filter(r=>r.f>0).sort((a,b)=>b.pct-a.pct||b.o-a.o),m={};
+ arr.forEach((r,i)=>{r.rank=i>0&&r.pct.toFixed(2)===arr[i-1].pct.toFixed(2)?arr[i-1].rank:i+1;m[String(r.st.roll)]=r});return m}
+function ctxFor(st,rk,termLbl){const ok=rk&&rk.f>0;return{name:st.name,class:st.cls,roll:st.roll,reg:st.reg||"–",year:st.year,rank:ok&&rk.rank?rk.rank:"–",pct:ok?rk.pct.toFixed(2)+"%":"–",grade:ok?calcGrade(rk.pct):"–",total:ok?rk.o+"/"+rk.f:"–",term:termLbl,promoted:st.promoted||"–"}}
+function buildEntry(doc,st,rk,terms,termLbl,Dov){const D=Dov||effDoc(doc,st.cls),A=db.design.assets,subs=db.config[st.cls]||[],ctx=ctxFor(st,rk,termLbl);
+ const html=D.mode==="free"?layoutHTML(doc,st,rk,terms,subs,D,A,ctx):doc==="result"?resultHTML(st,rk,terms,subs,D,A,ctx):doc==="admit"?admitHTML(st,D,A,ctx):certHTML(st,D,A,ctx);
+ return{cls:st.cls,html,filename:`${doc}_${st.cls}_Roll_${st.roll}_${st.name}`.replace(/[^\w\-]+/g,"_")}}
+
+/* designer preview */
+function renderDesignPreview(){if(currentTab!=="design"||!isAdmin())return;
+ const cls=designCls!=="__default__"?designCls:null,D=curD(),pool=cls?db.students.filter(x=>x.cls===cls):db.students;
+ let st=pool.find(x=>x.status==="Locked")||pool[0],subs;
+ if(!st){const c=cls||db.classes[0]||"Class I";subs=db.config[c]||[];st={cls:c,year:"2026",roll:"1",name:"Sample Student",reg:"1001",promoted:"Next Class",terms:{}};
+  TERMS.forEach(tk=>{st.terms[tk]={};subs.forEach(x=>{const m={};activeComps(x).forEach(cp=>{m[cp.k]=Math.round(cp.max*.8)});st.terms[tk][x.name]=m})})}
+ subs=db.config[st.cls]||[];const REFS=refsOf(D,st.cls,"all"),rk=calcRk(st,subs,REFS);rk.rank=1;
+ layoutEditing=true;try{renderPages(designDoc,[buildEntry(designDoc,st,rk,REFS,"Annual Examination",D)],$("designPreview"),D)}finally{layoutEditing=false}}
+/* ========== PRINT TAB ========== */
+function onPrintDocChange(){const d=$("prtDoc").value;$("prtTopWrap").classList.toggle("hidden",d!=="cert");populatePrintStudents();renderPrintPreview()}
+function populatePrintStudents(){const d=$("prtDoc").value,list=(d==="result"?lockedFor:studentsFor)($("prtClass").value,$("prtYear").value).sort(byRoll),sel=$("prtStudent"),pv=sel.value;
+ sel.innerHTML=list.length?list.map(s=>`<option value="${esc(s.roll)}">Roll ${esc(s.roll)} – ${esc(s.name)}</option>`).join(""):`<option value="">No students</option>`;if(list.some(s=>String(s.roll)===pv))sel.value=pv;sel.disabled=$("prtScope").value==="ALL_CLASS"}
+function renderPrintPreview(){const doc=$("prtDoc").value,cls=$("prtClass").value,year=$("prtYear").value.trim(),scope=$("prtScope").value,roll=$("prtStudent").value,area=$("printPreviewArea");
+ const tv=$("prtTerm").value,terms=refsOf(effDoc(doc,cls),cls,tv),termLbl=tv==="all"?"Academic Year":TERM_META[tv].title;
+ const list=doc==="result"?lockedFor(cls,year):studentsFor(cls,year);
+ if(!list.length){area.innerHTML=`<div class="panel empty" style="width:100%"><svg><use href="#owl"/></svg>${esc(cls)} (${esc(year)})-e ${doc==="result"?"kono locked student nei. Age Verify & Lock korun.":"kono student nei. Upore 'Student list add' diye student add korun."}</div>`;return}
+ const rm=rankMap(cls,year,terms),top=+$("prtTop").value||0;
+ let targets=scope==="ALL_CLASS"?list.slice().sort(byRoll):list.filter(s=>String(s.roll)===String(roll));
+ if(doc==="cert"&&top>0)targets=targets.filter(s=>rm[String(s.roll)]&&rm[String(s.roll)].rank<=top);
+ if(!targets.length){area.innerHTML=`<div class="panel empty" style="width:100%">Kono student mile ni (filter check korun).</div>`;return}
+ renderPages(doc,targets.map(s=>buildEntry(doc,s,rm[String(s.roll)],terms,termLbl)),area)}
+function addRoster(){const cls=$("prtClass").value,year=$("prtYear").value.trim()||"2026",lines=$("rosterText").value.split("\n").map(l=>l.trim()).filter(Boolean);if(!lines.length)return alert("Student list likhun.");let n=0;
+ lines.forEach(l=>{const p=l.split(/[,\t|]/).map(x=>x.trim());if(!p[0]||!p[1]||findStudent(cls,year,p[0]))return;const st={cls,year,roll:p[0],name:p[1],reg:p[2]||"",promoted:"",status:"Pending",enteredBy:isAdmin()?"admin":currentSession.user,enteredByName:myName(),terms:{}};db.students.push(st);pushStudent(st);n++});
+ $("rosterText").value="";alert(n+" jon student add holo.");populatePrintStudents();renderPrintPreview()}
+async function downloadAllVisibleAsImages(){const pages=[...document.querySelectorAll("#printPreviewArea .rc-page")];if(!pages.length)return alert("Kono document dekhano hocche na.");
+ try{await loadLib(JS_H2C,()=>typeof html2canvas!=="undefined")}catch(e){return alert("Image library load hoyni. Internet ashle abar chesta korun.")}
+ for(let i=0;i<pages.length;i++){setStatus(`🖼️ Image toiri hocche ${i+1}/${pages.length}...`);const p=pages[i],z=p.style.zoom;
+  try{p.style.zoom="1";const c=await html2canvas(p,{scale:2,backgroundColor:"#ffffff",useCORS:true});p.style.zoom=z;
+   const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download=(p.dataset.filename||"Document_"+(i+1))+".png";document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,500))}
+  catch(e){p.style.zoom=z;return setStatus("⚠️ Image toiri korte somossa hoyeche.",true)}}
+ setStatus(`✅ ${pages.length} ta PNG image download holo`)}
+
+/* ========== v4: CLASS LOCK, REPORTS, DETAILS, PDF, AI PROMPT ========== */
+let repSel=null,pendingPhoto=null;
+const DOC_TITLE={result:"Result Card",admit:"Admit Card",cert:"Certificate"};
+function effDoc(doc,cls){const L=cls&&db.design.locks&&db.design.locks[cls+"|"+doc];return L?deepMerge(defaultDoc(doc),L):db.design.docs[doc]}
+function lockBarHTML(){const cls=designCls,isCls=cls!=="__default__",locked=isCls&&!!(db.design.locks&&db.design.locks[cls+"|"+designDoc]);
+ const opts=`<option value="__default__"${isCls?"":" selected"}>Default (lock na kora sob class)</option>`+db.classes.map(c=>`<option value="${esc(c)}"${cls===c?" selected":""}>${esc(c)}</option>`).join("");
+ const msg=!isCls?"⚪ Ekhon default format edit korchen. Edit korle lock na kora sob class-e jabe.":locked?"🔒 "+esc(cls)+"-er format lock kora ache. Ekhon edit korle shudhu ei class-er format-e jabe.":"⚪ "+esc(cls)+" ekhon default format use korche. Alada format dorkar hole 'Lock' chapun.";
+ const btn=!isCls?"":locked?`<button type="button" class="danger sm" data-act="unlockFmt">🔓 Unlock</button>`:`<button type="button" class="success sm" data-act="lockFmt">🔒 Ei class-er format lock</button>`;
+ return `<div class="note" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><div style="min-width:230px"><label>Format kon class-er jonno?</label><select id="desCls">${opts}</select></div><div style="flex:1;min-width:200px">${msg}</div>${btn}</div>`}
+function lockFormat(){if(designCls==="__default__")return;db.design.locks=db.design.locks||{};db.design.locks[designCls+"|"+designDoc]=JSON.parse(JSON.stringify(db.design.docs[designDoc]));saveLocal();pushMeta();renderDesignForm();renderDesignPreview();alert("🔒 "+designCls+" – "+DOC_TITLE[designDoc]+" format lock holo")}
+function unlockFormat(){const k=designCls+"|"+designDoc;if(!db.design.locks||!db.design.locks[k])return;if(!confirm(designCls+" class-er format unlock korben? Ei class ekhon default format-e chole jabe."))return;delete db.design.locks[k];saveLocal();pushMeta();renderDesignForm();renderDesignPreview()}
+
+function populateYears(){const ys=[...new Set(db.students.map(s=>String(s.year)).concat(["2026"]))].sort(),sel=$("repYear"),pv=sel.value;sel.innerHTML=ys.map(y=>`<option value="${esc(y)}">${esc(y)}</option>`).join("");sel.value=ys.includes(pv)?pv:ys[ys.length-1]}
+const repTerms=()=>{const v=$("repTerm").value;return v==="all"?TERMS.slice():[v]};
+const repTermLabel=()=>{const v=$("repTerm").value;return v==="all"?"Academic Year":TERM_META[v].title};
+const targetsFor=(doc,cls,yr)=>{const l=studentsFor(cls,yr).sort(byRoll);return doc==="result"?l.filter(s=>s.status==="Locked"):l};
+function entriesFor(doc,cls,yr,list){const terms=repRefs(cls),rm=rankMap(cls,yr,terms),top=doc==="cert"?(+$("prtTop").value||0):0;let L=list;if(top>0)L=L.filter(s=>rm[String(s.roll)]&&rm[String(s.roll)].rank<=top);return L.map(s=>buildEntry(doc,s,rm[String(s.roll)],terms,repTermLabel()))}
+
+function renderReports(){if(!isAdmin())return;populateYears();const rc=$("repClass"),pv=rc.value||"ALL";
+ if(rc.options.length!==db.classes.length+1){rc.innerHTML=`<option value="ALL">All classes</option>`+db.classes.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");rc.value=db.classes.includes(pv)?pv:"ALL"}
+ const yr=$("repYear").value,cls=db.classes.filter(c=>rc.value==="ALL"||c===rc.value);
+ if(repSel&&!cls.includes(repSel))repSel=null;
+ $("repCards").innerHTML=cls.map(c=>{const all=studentsFor(c,yr),lk=all.filter(s=>s.status==="Locked").length,pend=all.filter(s=>(s.status||"Pending")==="Pending").length,vals=Object.values(rankMap(c,yr,repRefs(c))),avg=vals.length?(vals.reduce((a,r)=>a+r.pct,0)/vals.length).toFixed(1)+"%":"–";
+  return `<div class="rep-card${repSel===c?" sel":""}" data-cls="${esc(c)}"><div class="rc-cls">${esc(c)}</div><div class="rc-num">${all.length}</div><small>student</small><div class="rc-meta2">🔒 ${lk} locked • ⏳ ${pend} pending</div><div class="rc-meta2">Avg: ${avg}</div></div>`}).join("")||`<div class="empty">Ei filter-e kono class nei.</div>`;
+ renderRepDetail()}
+function renderRepDetail(){const box=$("repDetail");if(!repSel){box.innerHTML=`<div class="empty">Upore kono class card-e click korun – tarpor oi class-er student list ar print option dekhben.</div>`;return}
+ const yr=$("repYear").value,doc=$("repDoc").value,terms=repRefs(repSel),subs=db.config[repSel]||[],list=studentsFor(repSel,yr).sort(byRoll),rm=rankMap(repSel,yr,terms);
+ const rows=list.map(s=>{const i=db.students.indexOf(s),r=calcRk(s,subs,terms),ok=r.f>0,rk=rm[String(s.roll)];
+  return `<tr><td>${esc(s.roll)}</td><td class="l">${esc(s.name)}</td><td>${statusBadge(s)}</td><td>${ok?r.o+" / "+r.f:"–"}</td><td>${ok?r.pct.toFixed(2)+"%":"–"}</td><td>${ok?calcGrade(r.pct):"–"}</td>${doc==="result"?`<td>${rk?rk.rank:"–"}</td>`:""}<td><div class="row-btns"><button type="button" class="primary sm" data-act="print" data-i="${i}">🖨 Print</button><button type="button" class="soft sm" data-act="details" data-i="${i}">✏ Details</button></div></td></tr>`}).join("");
+ const dn=DOC_TITLE[doc];
+ box.innerHTML=`<div class="rep-bar"><h4>${esc(repSel)} – ${esc(yr)} • ${dn}</h4><div class="row-btns"><button type="button" class="success sm" data-act="classPdf">📄 Sob ${dn} PDF</button><button type="button" class="primary sm" data-act="classPrint">🖨 Sob print</button></div></div>
+  ${doc==="result"?`<div class="note">Result-e shudhu LOCKED student print/PDF hobe. Rank print-er somoy hishab hoy.</div>`:""}
+  <div id="repDetForm"></div>
+  <div class="tbl-wrap"><table class="data-table"><thead><tr><th>Roll</th><th>Name</th><th>Status</th><th>Total</th><th>%</th><th>Grade</th>${doc==="result"?"<th>Rank</th>":""}<th>Action</th></tr></thead><tbody>${rows||`<tr><td colspan="8">Ei class-e student nei. Marks Entry ba Print tab theke add korun.</td></tr>`}</tbody></table></div>`}
+function openDetails(i){const st=db.students[i];if(!st)return;const ex=st.extra||{};pendingPhoto=null;
+ $("repDetForm").innerHTML=`<div class="note"><b>✏ ${esc(st.name)} – Admit / Certificate details (Roll ${esc(st.roll)})</b><div class="grid-4" style="margin-top:8px"><div><label>Name</label><input id="dName" value="${esc(st.name)}"></div><div><label>Reg. No</label><input id="dReg" value="${esc(st.reg||"")}"></div><div><label>Father's name</label><input id="dFather" value="${esc(ex.father||"")}"></div><div><label>Date of birth</label><input id="dDob" value="${esc(ex.dob||"")}" placeholder="10-05-2018"></div><div><label>Exam centre / venue</label><input id="dVenue" value="${esc(ex.venue||"")}" placeholder="Khali rakhle default"></div><div><label>Photo (chhoto)</label><input id="dPhoto" type="file" accept="image/*"><small>${ex.photo?"✅ photo ache (notun din to replace hobe)":"photo nei"}</small></div></div><div style="display:flex;gap:6px;margin-top:8px"><button type="button" class="success sm" data-act="saveDetails" data-i="${i}">💾 Save details</button><button type="button" class="soft sm" data-act="closeDetails">Close</button></div></div>`}
+function saveDetails(i){const st=db.students[i];if(!st)return;const v=id=>$(id).value.trim();
+ st.name=v("dName")||st.name;st.reg=v("dReg");st.extra=Object.assign({},st.extra||{},{father:v("dFather"),dob:v("dDob"),venue:v("dVenue")});
+ if(pendingPhoto)st.extra.photo=pendingPhoto;pendingPhoto=null;pushStudent(st);renderReports();alert("✅ Details save holo")}
+function printOne(i){const st=db.students[i];if(!st)return;const doc=$("repDoc").value;
+ if(doc==="result"&&st.status!=="Locked")return alert("Result print-er jonno admin-ke age Verify & Lock korte hobe.");
+ sendToPrint(doc,st.cls,st.year,st.roll,"SINGLE");printNow()}
+function classPrint(){const doc=$("repDoc").value,yr=$("repYear").value,list=targetsFor(doc,repSel,yr);
+ if(!list.length)return alert("Print-er moto kono student nei (result-e shudhu locked).");
+ sendToPrint(doc,repSel,yr,null,"ALL_CLASS");printNow()}
+async function classPdf(){const doc=$("repDoc").value,yr=$("repYear").value,list=targetsFor(doc,repSel,yr);
+ if(!list.length)return alert("PDF-er moto kono student nei (result-e shudhu locked).");
+ sendToPrint(doc,repSel,yr,null,"ALL_CLASS");printNow();
+ setStatus("📄 Print dialog-e Destination: 'Save as PDF', Paper: A4, Margins: None, Background graphics: ON");}
+function buildFeaturePrompt(){const req=$("featReq").value.trim();if(!req)return alert("Ki feature chan seta likhun.");
+ const t=[
+ "Tumi Rising Academy Exam & Result Portal-er maintainer. Ami ekta single-file HTML app ar ekta Google Apps Script (.gs) backend chalai.",
+ "",
+ "Attached files:",
+ "1. rising-academy-portal.html (ekhon-er full file)",
+ "2. rising-academy-apps-script.gs (ekhon-er backend)",
+ "",
+ "Niyom:",
+ "- Shudhu niche-er notun feature-ta add/change koro, onno kichu bhenge fel-o na.",
+ "- localStorage key (risingAcademyPortal_v3) ar Sheet-er data structure (students, classes, config, design, locks, asset_*) bhango na. Bhangte hole migration code dao.",
+ "- Puro updated rising-academy-portal.html ekta complete file hisebe dao (download kora jabe).",
+ "- Jodi Apps Script-e change lage, puro updated rising-academy-apps-script.gs complete file hisebe dao.",
+ "- Shesh-e 3–5 line-e bolo ki ki change korecho.",
+ "- Banglish-e uttor dao.",
+ "",
+ ...featAttachLines(),"Notun feature:",
+ req].join("\n");
+ const o=$("featOut");o.value=t;o.classList.remove("hidden");o.select()}
+function copyFeaturePrompt(){const t=$("featOut");if(!t.value)return alert("Age 'Prompt banao' chapun.");t.classList.remove("hidden");t.select();
+ const fb=()=>{try{document.execCommand("copy")}catch(e){}alert("📋 Copy holo. Claude-er chat-e paste korun.")};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(()=>alert("📋 Copy holo. Claude-er chat-e paste korun.")).catch(fb);else fb()}
+
+/* ========== v5: OFFLINE OUTBOX + SAFE SYNC ========== */
+const JS_H2C="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+const JS_PDF="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+function loadLib(url,check){return new Promise((res,rej)=>{if(check())return res();const sc=document.createElement("script");sc.src=url;sc.onload=()=>check()?res():rej(new Error("lib"));sc.onerror=()=>rej(new Error("lib"));document.head.appendChild(sc)})}
+const OUT_KEY="risingAcademyOutbox_v1";
+const outLoad=()=>{try{return JSON.parse(localStorage.getItem(OUT_KEY)||"[]")}catch(e){return[]}};
+const outSave=q=>{try{localStorage.setItem(OUT_KEY,JSON.stringify(q))}catch(e){setStatus("⚠️ Browser storage full – image chhoto korun.",true)}};
+let flushing=null;
+function pushSheet(p){saveLocal();if(!(db.sheetUrl||"").trim()){setStatus("⚠️ Google Sheet URL deya nei – data shudhu ei browser-e thakchhe. Login page-e Web App URL din.",true);return}
+ p._id=Date.now()+"-"+Math.random().toString(36).slice(2);
+ const same=x=>p.action==="SAVE_META"?x.action==="SAVE_META":(p.action==="SAVE_STUDENT"&&x.action==="SAVE_STUDENT"&&x.key===p.key);
+ const q=outLoad().filter(x=>!same(x));q.push(p);outSave(q);
+ setStatus("💾 Browser-e save holo, Google Sheet-e pathano hocche...");flushOutbox()}
+function flushOutbox(){if(flushing)return flushing;const url=(db.sheetUrl||"").trim();
+ if(!url||!outLoad().length)return Promise.resolve(outLoad().length);
+ flushing=(async()=>{for(;;){const q=outLoad();if(!q.length)break;const item=q[0];const {_id,...body}=item;let ok=false,lastErr="";
+   for(let attempt=1;attempt<=2&&!ok;attempt++){
+     setStatus("☁️ Google Sheet-e pathano hocche ("+attempt+"/2) • "+(body.key||body.action)+"...");
+     try{await sendViaJsonp(url,body,_id);ok=true}
+     catch(err){lastErr=err.kind?sheetErrText(err):(err.message||"unknown")}}
+   if(!ok){setStatus("❌ Google Sheet-e lekha hoyni ("+(body.key||body.action)+"): "+lastErr+". Sheet-er 'Log' tab dekhun.",true);break}
+   outSave(outLoad().filter(x=>x._id!==item._id))}
+ const left=outLoad().length;
+ if(left)setStatus("📤 "+left+" ta change Sheet-e jay ni. Internet/URL check korun, pore abar chesta hobe",true);
+ else{setStatus("✅ Sob change Google Sheet-e lekha hoyeche");setTimeout(pingSheet,800)}
+ return left})().finally(()=>{flushing=null});
+ return flushing}
+function pullSheet(silent,timeoutMs){
+ if(!(db.sheetUrl||"").trim()){if(!silent)alert("Age Google Sheet Web App URL din.");return Promise.resolve(false)}
+ return flushOutbox().then(left=>{
+  if(left>0){setStatus("📤 "+left+" ta change ekhono Sheet-e jay ni. Ekhon device-er data dekhano hocche.",true);return false}
+  return pullNow(silent,timeoutMs)})}
+
+/* ========== v6: FREE LAYOUT (Word-style), ATTACHMENTS ========== */
+let layoutEditing=false,layoutSel=null,featAttach=[],drag=null;
+const newId=()=>"e"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const getEl=id=>(curD().layout||[]).find(x=>x.id===id);
+function newEl(t){const base={id:newId(),type:t,x:20,y:20,w:70,h:30};
+ if(t==="text")return Object.assign(base,{text:"Ekhane lekhun {name}",size:14,bold:false,italic:false,align:"left",color:"",bg:"",border:false,bc:"",bw:1});
+ if(t==="terms")return Object.assign(base,{x:8,y:60,w:194,h:190});
+ if(t==="glance")return Object.assign(base,{x:8,y:256,w:194,h:22,title:"Result at a Glance"});
+ if(t==="img")return Object.assign(base,{asset:"logo",fit:"contain",w:30,h:30});
+ if(t==="box")return Object.assign(base,{w:80,h:40,border:true,bw:1,bc:"",bg:"",radius:0});
+ return base}
+function layoutDefault(doc,D){const tx=D.text||{},L=[],add=o=>L.push(Object.assign({id:newId()},o));
+ if(doc==="result"){
+  add({type:"img",asset:"logo",x:8,y:8,w:24,h:24,fit:"contain"});
+  add({type:"text",x:34,y:6,w:140,h:12,text:tx.schoolName,size:26,bold:true,align:"center"});
+  add({type:"text",x:34,y:19,w:140,h:6,text:tx.subTitle,size:12,italic:true,align:"center"});
+  add({type:"text",x:34,y:25,w:140,h:6,text:tx.address,size:13,bold:true,align:"center"});
+  add({type:"text",x:150,y:6,w:52,h:12,text:(tx.meta1||"")+"\n"+(tx.meta2||""),size:9,align:"right"});
+  add({type:"text",x:8,y:36,w:194,h:14,text:"Name: {name}     Roll: {roll}\nClass: {class}     Reg. No: {reg}",size:14,border:true,bw:1});
+  add({type:"terms",x:8,y:54,w:194,h:200});
+  add({type:"glance",x:8,y:256,w:194,h:20,title:tx.glanceTitle});
+  add({type:"text",x:8,y:272,w:70,h:24,text:tx.scaleText,size:9,border:true,bw:1});
+  add({type:"img",asset:"office",x:132,y:266,w:40,h:20,fit:"contain"});
+  add({type:"text",x:132,y:286,w:40,h:8,text:tx.sig2,size:11,bold:true,align:"center"});
+  add({type:"img",asset:"seal",x:176,y:266,w:26,h:20,fit:"contain"});
+  add({type:"text",x:172,y:286,w:34,h:8,text:tx.sig3,size:11,bold:true,align:"center"});
+  add({type:"text",x:92,y:286,w:40,h:8,text:tx.sig1,size:11,bold:true,align:"center"});
+ } else if(doc==="admit"){
+  add({type:"img",asset:"logo",x:8,y:8,w:24,h:24});
+  add({type:"text",x:34,y:8,w:140,h:12,text:tx.schoolName,size:26,bold:true,align:"center"});
+  add({type:"text",x:34,y:21,w:140,h:6,text:tx.subTitle,size:12,italic:true,align:"center"});
+  add({type:"text",x:34,y:27,w:140,h:6,text:tx.address,size:12,bold:true,align:"center"});
+  add({type:"text",x:8,y:42,w:194,h:12,text:tx.title,size:24,bold:true,align:"center"});
+  add({type:"text",x:8,y:56,w:194,h:8,text:tx.exam,size:14,bold:true,align:"center"});
+  add({type:"text",x:8,y:70,w:130,h:56,text:"Name: {name}\nRoll No: {roll}\nClass: {class}\nReg. No: {reg}\nFather's Name: {father}\nDate of Birth: {dob}\nExam Centre: {venue}",size:14,border:true,bw:1});
+  add({type:"img",asset:"photo",x:146,y:70,w:56,h:66,fit:"cover"});
+  add({type:"text",x:8,y:132,w:194,h:10,text:tx.schedHead,size:13,bold:true,align:"center",border:true,bw:1});
+  add({type:"text",x:8,y:142,w:194,h:60,text:tx.schedule,size:12,border:true,bw:1});
+  add({type:"text",x:8,y:208,w:194,h:8,text:tx.instrTitle,size:13,bold:true});
+  add({type:"text",x:8,y:217,w:194,h:44,text:tx.instr,size:11});
+  add({type:"text",x:8,y:272,w:70,h:8,text:tx.sig1,size:11,bold:true,align:"center"});
+  add({type:"text",x:132,y:272,w:70,h:8,text:tx.sig2,size:11,bold:true,align:"center"});
+  add({type:"img",asset:"seal",x:140,y:258,w:50,h:14});
+ } else {
+  add({type:"img",asset:"logo",x:136,y:10,w:24,h:24});
+  add({type:"text",x:20,y:36,w:257,h:14,text:tx.schoolName,size:26,bold:true,align:"center"});
+  add({type:"text",x:20,y:50,w:257,h:6,text:tx.address,size:12,align:"center"});
+  add({type:"text",x:20,y:62,w:257,h:20,text:tx.title,size:40,bold:true,align:"center"});
+  add({type:"text",x:20,y:86,w:257,h:8,text:tx.presented,size:14,italic:true,align:"center"});
+  add({type:"text",x:20,y:98,w:257,h:18,text:"{name}",size:30,bold:true,align:"center"});
+  add({type:"text",x:30,y:120,w:237,h:40,text:tx.body,size:15,align:"center"});
+  add({type:"text",x:20,y:172,w:70,h:8,text:"Date: {date}",size:12});
+  add({type:"text",x:150,y:180,w:60,h:8,text:tx.sig1,size:12,bold:true,align:"center"});
+  add({type:"text",x:200,y:180,w:70,h:8,text:tx.sig2,size:12,bold:true,align:"center"});
+  add({type:"img",asset:"seal",x:208,y:160,w:50,h:18});
+ }
+ return L}
+function termsBlock(st,terms,subs,D){return terms.map(tk=>tk.startsWith("x:")?extraTableHTML(tk.slice(2),st,D):termTableHTML(tk,st,subs,D,{comps:true,grade:true})).join("")}
+function layoutHTML(doc,st,rk,terms,subs,D,A,ctx){const ex=st.extra||{},L=D.layout||[],ed=layoutEditing,has=!!(rk&&rk.f>0);
+ const c2=Object.assign({},ctx,{father:ex.father||"–",dob:ex.dob||"–",venue:ex.venue||"",grand:has?rk.o+" / "+rk.f:"–",date:D.text.dateVal||new Date().toLocaleDateString("en-GB")});
+ const T=k=>esc((D.text&&D.text[k])||"");let h="";
+ L.forEach(el=>{const sel=ed&&layoutSel===el.id,cls="rc-el"+(sel?" sel":""),at=`data-eid="${esc(el.id)}"`,
+  pos=`position:absolute;left:${+el.x||0}mm;top:${+el.y||0}mm;width:${+el.w||10}mm;height:${+el.h||10}mm;`,
+  bd=el.border?`border:${el.bw||1}px solid ${el.bc||D.head};`:"",bg=el.bg?`background:${el.bg};`:"",rad=el.radius?`border-radius:${el.radius}px;`:"",
+  ov=ed?"overflow:visible;":"overflow:hidden;",rs=sel?'<div class="lh-rs"></div>':"";
+  if(el.type==="text")h+=`<div class="${cls}" ${at} style="${pos}${bd}${bg}${rad}${ov}font-size:${el.size||12}px;font-weight:${el.bold?800:400};font-style:${el.italic?"italic":"normal"};text-align:${el.align||"left"};color:${el.color||D.textColor};line-height:1.35;white-space:pre-wrap">${fill(el.text||"",c2)}${rs}</div>`;
+  else if(el.type==="img"){const src=el.asset==="photo"?ex.photo:(A[el.asset]||"");
+   if(src)h+=`<div class="${cls}" ${at} style="${pos}${bd}${rad}${ov}"><img src="${src}" alt="" style="width:100%;height:100%;object-fit:${el.fit||"contain"};display:block">${rs}</div>`;
+   else if(ed)h+=`<div class="${cls} lph" ${at} style="${pos}border:1px dashed #64748b;display:grid;place-items:center;font-size:11px;color:#475569;background:#f8fafc">${esc(el.asset)} – upload korun${rs}</div>`}
+  else if(el.type==="terms")h+=`<div class="${cls}" ${at} style="${pos}${bd}${ov}">${termsBlock(st,terms,subs,D)}${rs}</div>`;
+  else if(el.type==="glance")h+=`<div class="${cls}" ${at} style="${pos}${ov}"><div class="rc-glance-title">${fill(el.title||"",c2)}</div><table class="rc-glance-table"><tr><td class="rc-lbl">${T("lGrand")}</td><td class="rc-val">${has?rk.o+" / "+rk.f:"–"}</td><td class="rc-lbl">${T("lPct")}</td><td class="rc-val">${has?rk.pct.toFixed(2)+"%":"–"}</td><td class="rc-lbl">${T("lGrade")}</td><td class="rc-val">${has?calcGrade(rk.pct):"–"}</td><td class="rc-lbl">${T("lRank")}</td><td class="rc-val">${rk&&rk.rank?rk.rank:"–"}</td></tr></table>${rs}</div>`;
+  else if(el.type==="box")h+=`<div class="${cls}" ${at} style="${pos}${bd}${bg}${rad}">${rs}</div>`});
+ return h}
+
+function inspectorHTML(el){const id=el.id,fld=(k,l,t,opt)=>{const v=el[k];
+  if(t==="cb")return`<label class="chk"><input type="checkbox" data-lid="${id}" data-lp="${k}"${v?" checked":""}> ${l}</label>`;
+  if(t==="sel")return`<div><label>${l}</label><select data-lid="${id}" data-lp="${k}">${opt.map(([a,b])=>`<option value="${esc(a)}"${String(v)===String(a)?" selected":""}>${esc(b)}</option>`).join("")}</select></div>`;
+  if(t==="ta")return`<div style="grid-column:1/-1"><label>${l}</label><textarea rows="4" data-lid="${id}" data-lp="${k}">${esc(v||"")}</textarea></div>`;
+  if(t==="col")return`<div><label>${l}</label><input type="color" data-lid="${id}" data-lp="${k}" value="${/^#[0-9a-f]{6}$/i.test(v||"")?v:"#000000"}"></div>`;
+  if(t==="tx")return`<div><label>${l}</label><input type="text" data-lid="${id}" data-lp="${k}" value="${esc(v||"")}"></div>`;
+  return`<div><label>${l}</label><input type="number" step="0.5" data-lid="${id}" data-lp="${k}" value="${v??0}"></div>`};
+ const pos=`<div class="grid-4">${fld("x","X (mm)")}${fld("y","Y (mm)")}${fld("w","Width (mm)")}${fld("h","Height (mm)")}</div>`;
+ const names={text:"Text box",terms:"Marks table (sob term)",glance:"Result at a glance",img:"Picture / seal",box:"Box"};
+ let body="";
+ if(el.type==="text")body=fld("text","Lekha (tokens: {name} {roll} {class} {reg} {year} {father} {dob} {venue} {grand} {pct} {grade} {rank} {total} {term} {promoted} {date})","ta")+`<div class="grid-4">${fld("size","Font size (px)")}${fld("align","Align","sel",[["left","Left"],["center","Center"],["right","Right"]])}${fld("color","Text color","col")}${fld("bg","Background","col")}</div><div class="grid-4">${fld("bold","Bold","cb")}${fld("italic","Italic","cb")}${fld("border","Border","cb")}${fld("bc","Border color","col")}</div>`;
+ else if(el.type==="img"){const opts=[["logo","School logo"],["seal","Principal seal"],["office","Office seal"],["photo","Student photo"]];if(String(el.asset).startsWith("el_"))opts.push([el.asset,"Custom upload"]);
+  body=`<div class="grid-4">${fld("asset","Picture","sel",opts)}${fld("fit","Fit","sel",[["contain","Contain"],["cover","Cover"],["fill","Stretch"]])}</div><div><label>Nijer picture upload</label><input type="file" accept="image/*" data-lid="${id}"></div>`}
+ else if(el.type==="box")body=`<div class="grid-4">${fld("border","Border","cb")}${fld("bw","Border width (px)")}${fld("bc","Border color","col")}${fld("bg","Background","col")}${fld("radius","Corner radius (px)")}</div>`;
+ else if(el.type==="glance")body=fld("title","Title","tx");
+ else body=`<div class="empty" style="padding:4px;text-align:left">Marks table-er bhetor-er data automatic ashbe. Position/size upor theke thik korun.</div>`;
+ return`<div class="note"><b>${names[el.type]||el.type} – inspector</b>${pos}${body}<div class="empty" style="padding:4px 0 0;text-align:left">Preview-te element drag kore sorano jay; kone (orange) dhore size bodlano jay.</div></div>`}
+function layoutSet(id,k,v){const D=curD(),el=(D.layout||[]).find(x=>x.id===id);if(!el||D.layoutLocked)return;
+ if(["x","y","w","h","size","bw","radius"].includes(k))v=Math.max(0,+v||0);
+ el[k]=v;saveLocal();clearTimeout(dTimer);dTimer=setTimeout(renderDesignPreview,120)}
+function layoutUpload(inp){const f=inp.files&&inp.files[0],id=inp.dataset.lid,o=getEl(id);if(!f||!o)return;
+ compressImage(f,700,44000,true).then(d=>{const key="el_"+id;db.design.assets[key]=d;o.asset=key;saveLocal();pushMeta();renderDesignForm();renderDesignPreview()}).catch(()=>alert("Ei picture use kora gelo na. Chhoto JPG/PNG din."))}
+function layoutClick(e){const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;if(!a.startsWith("l"))return;const D=curD();
+ if(a==="llock"){D.layoutLocked=!D.layoutLocked;saveLocal();renderDesignForm();renderDesignPreview();return}
+ if(D.layoutLocked&&["ladd","ldup","ldel","lreset"].includes(a)){alert("Ei design lock kora ache. Age 'Design unlock' korun.");return}
+ const refresh=()=>{saveLocal();renderDesignForm();renderDesignPreview()};
+ if(a==="lstart"){D.mode="free";if(!(D.layout&&D.layout.length))D.layout=layoutDefault(designDoc,D);refresh();return}
+ if(a==="ladd"){D.layout=D.layout||[];const el=newEl(b.dataset.t);D.layout.push(el);layoutSel=el.id;refresh();return}
+ if(a==="ldup"){const o=getEl(layoutSel);if(!o)return;const c=JSON.parse(JSON.stringify(o));c.id=newId();c.x=(+c.x||0)+5;c.y=(+c.y||0)+5;D.layout.push(c);layoutSel=c.id;refresh();return}
+ if(a==="ldel"){if(!layoutSel)return;D.layout=(D.layout||[]).filter(x=>x.id!==layoutSel);layoutSel=null;refresh();return}
+ if(a==="lreset"){if(!confirm("Ei document-er free layout classic default-e phire jabe. Thik ache?"))return;D.layout=layoutDefault(designDoc,D);layoutSel=null;refresh()}}
+function dragStart(e){const node=e.target.closest("[data-eid]");if(!node||curD().mode!=="free"||curD().layoutLocked)return;const o=getEl(node.dataset.eid);if(!o)return;
+ const pg=node.closest(".rc-page"),rect=pg?pg.getBoundingClientRect():{width:1},mmW=pg&&pg.classList.contains("land")?297:210;
+ layoutSel=o.id;drag={id:o.id,rs:!!e.target.closest(".lh-rs"),sx:e.clientX,sy:e.clientY,mmPerPx:mmW/(rect.width||1),x0:o.x,y0:o.y,w0:o.w,h0:o.h,node};
+ try{node.setPointerCapture(e.pointerId)}catch(err){}e.preventDefault()}
+function dragMove(e){if(!drag)return;const o=getEl(drag.id);if(!o)return;const dx=(e.clientX-drag.sx)*drag.mmPerPx,dy=(e.clientY-drag.sy)*drag.mmPerPx,q=v=>Math.round(v*2)/2;
+ if(drag.rs){o.w=Math.max(2,q(drag.w0+dx));o.h=Math.max(2,q(drag.h0+dy))}else{o.x=q(drag.x0+dx);o.y=q(drag.y0+dy)}
+ drag.node.style.left=o.x+"mm";drag.node.style.top=o.y+"mm";drag.node.style.width=o.w+"mm";drag.node.style.height=o.h+"mm"}
+function dragEnd(){if(!drag)return;drag=null;saveLocal();renderDesignForm();renderDesignPreview()}
+
+/* attachments + downloads */
+function featOnFiles(e){featAttach=[...e.target.files];const l=$("featList");if(!featAttach.length){l.innerHTML="";return}
+ l.innerHTML=featAttach.map(f=>{const img=f.type.startsWith("image"),kind=img?"🖼️":f.type.startsWith("video")?"🎬":f.type==="application/pdf"?"📕":"📄";
+  return`<div class="note" style="display:flex;gap:8px;align-items:center">${img?`<img src="${URL.createObjectURL(f)}" style="height:48px;border-radius:8px">`:""}<div>${kind} <b>${esc(f.name)}</b> <small>(${(f.size/1024/1024).toFixed(2)} MB)</small>${f.type.startsWith("video")?"<br><small>Video: Claude-er chat-e alada kore attach korte hobe.</small>":""}</div></div>`}).join("")}
+function featAttachLines(){return featAttach.length?["Reference files (user Claude-er chat-e attach korbe, eguli dekhe design/layout bujhte hobe):",...featAttach.map(f=>"- "+f.name+" ("+f.type+")"),""]:[]}
+function saveBlob(b,name){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function featDownloadAttachments(){if(!featAttach.length)return alert("Age file select korun.");featAttach.forEach(f=>saveBlob(f,f.name))}
+async function downloadSelf(){try{const r=await fetch(location.href,{cache:"no-store"});if(!r.ok)throw 0;saveBlob(await r.blob(),"rising-academy-portal.html")}catch(e){alert("Ei page theke file download hobe na (file:// ba offline). GitHub Pages-e khule ba computer-e ager file-ti use korun.")}}
+async function downloadGs(){try{const r=await fetch(new URL("rising-academy-apps-script.gs",location.href),{cache:"no-store"});if(!r.ok)throw 0;saveBlob(await r.blob(),"rising-academy-apps-script.gs")}catch(e){alert("Apps Script file ei page-er sathe nei. Chat theke .gs file download korun.")}}
+
+/* ========== v7: EXTRA TABLES, RESULT CALC REFS, ZOOM, DESIGN LOCK ========== */
+function xTotal(st,id){const def=(db.extra[st.cls]||[]).find(x=>x.id===id);if(!def)return{obt:0,full:0,any:false};const xm=(st.xm&&st.xm[id])||{};let obt=0,full=0,any=false;
+ def.subjects.forEach(s=>{const v=xm[s.name];if(filled(v)){any=true;obt+=num(v);full+=num(s.full)}});return{obt,full,any}}
+function extraTableHTML(id,st,D){const def=(db.extra[st.cls]||[]).find(x=>x.id===id);if(!def)return"";const xm=(st.xm&&st.xm[id])||{};let tO=0,tF=0;
+ const trs=def.subjects.map(s=>{const v=xm[s.name],has=filled(v);if(has){tO+=num(v);tF+=num(s.full)}return`<tr><td>${esc(s.name)}</td><td>${has?num(v):"–"}</td><td>${has&&s.full>0?calcGrade(num(v)/s.full*100):"–"}</td></tr>`}).join("");
+ const T=k=>esc((D.text&&D.text[k])||"");
+ return`<table class="rc-term-table" style="margin-bottom:.5em"><thead><tr><th colspan="3" class="rc-term-title">${esc(def.title)}</th></tr><tr class="rc-subhead"><th>${T("hSubject")}</th><th>${T("hTotal")}</th><th>${T("hGrade")}</th></tr></thead><tbody>${trs}<tr class="rc-total-row"><td style="text-align:left">${esc(def.title)} – Total out of (${tF})</td><td>${tF>0?tO:"–"}</td><td>${tF>0?calcGrade(tO/tF*100):"–"}</td></tr></tbody></table>`}
+function extraErrors(){const cls=$("inpClass").value,errs=[];(db.extra[cls]||[]).forEach(def=>def.subjects.forEach((s,i)=>{const el=$(`x_${def.id}_${i}`);if(!el||el.value==="")return;const v=Number(el.value);if(isNaN(v)||v<0||v>+s.full)errs.push(`${def.title} – ${s.name}: 0 theke ${s.full} er moddhe din`)}));return errs}
+function saveExtraInputs(st){st.xm=st.xm||{};(db.extra[st.cls]||[]).forEach(def=>{st.xm[def.id]={};def.subjects.forEach((s,i)=>{const el=$(`x_${def.id}_${i}`);st.xm[def.id][s.name]=el&&el.value!==""?+el.value:""})})}
+function renderExtraEntry(){const cls=$("inpClass").value,defs=db.extra[cls]||[],w=$("entryXWrap");if(!defs.length){w.innerHTML="";return}
+ const ex=$("inpRoll").value.trim()?findStudent(cls,$("inpYear").value,$("inpRoll").value):null,locked=!!(ex&&ex.status==="Locked"&&!isAdmin());
+ w.innerHTML=defs.map(def=>`<h4 style="color:var(--navy);margin:14px 0 4px">📘 ${esc(def.title)}</h4><div class="tbl-wrap"><table class="data-table"><thead><tr><th>Subject</th><th>Max</th><th>Marks</th></tr></thead><tbody>${def.subjects.map((s,i)=>{const v=ex&&ex.xm&&ex.xm[def.id]?ex.xm[def.id][s.name]:"";return`<tr><td class="l">${esc(s.name)}</td><td>${s.full}</td><td><input ${locked?"disabled":""} class="num-inp" id="x_${def.id}_${i}" type="number" min="0" max="${s.full}" step="0.5" value="${filled(v)?esc(v):""}"></td></tr>`}).join("")}</tbody></table></div>`).join("")}
+
+/* extra table manager (Classes & Subjects tab) */
+function addExtraTable(){const cls=$("setupClass").value,title=$("xTitle").value.trim(),raw=$("xSubj").value.trim();if(!cls)return;if(!title||!raw)return alert("Table naam ar subject din.");
+ const subjects=raw.split(",").map(x=>x.trim()).filter(Boolean).map(x=>{const[n,f]=x.split(":");return{name:(n||"").trim(),full:Math.max(0,+(f||0)||0)}}).filter(x=>x.name&&x.full>0);
+ if(!subjects.length)return alert("Format: Project:20, Viva:10");
+ db.extra[cls]=db.extra[cls]||[];db.extra[cls].push({id:newId(),title,subjects});$("xTitle").value="";$("xSubj").value="";renderExtraList();saveLocal();pushMeta()}
+function deleteExtraTable(id){const cls=$("setupClass").value;if(!confirm("Ei extra table delete korben? Ei table-er marks ar result calculation theke bad jabe."))return;db.extra[cls]=(db.extra[cls]||[]).filter(x=>x.id!==id);renderExtraList();saveLocal();pushMeta()}
+function renderExtraList(){const cls=$("setupClass").value,l=db.extra[cls]||[];$("xList").innerHTML=l.length?l.map(d=>`<div class="sum-box" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px"><span><b>${esc(d.title)}</b> – ${d.subjects.map(x=>esc(x.name)+" ("+x.full+")").join(", ")}</span><button type="button" class="danger sm" onclick="deleteExtraTable('${d.id}')">🗑 Delete</button></div>`).join(""):`<div class="empty">Ei class-e kono extra table nei.</div>`}
+
+/* result table list: term tables + extra tables, on/off = add/delete from result & calculation */
+function defaultTablesAll(){const t=TERMS.map(k=>({kind:"term",ref:k,on:true}));Object.keys(db.extra||{}).forEach(c=>(db.extra[c]||[]).forEach(d=>t.push({kind:"extra",ref:d.id,on:true,cls:c,label:d.title+" ("+c+")"})));return t}
+function tableList(D,cls){const L=((D.tables&&D.tables.length)?D.tables:defaultTablesAll()).map(t=>Object.assign({},t));
+ const add=c=>(db.extra[c]||[]).forEach(d=>{if(!L.some(t=>t.kind==="extra"&&t.ref===d.id))L.push({kind:"extra",ref:d.id,on:true,cls:c,label:d.title+" ("+c+")"})});
+ if(cls)add(cls);else Object.keys(db.extra||{}).forEach(add);return L}
+function refsOf(D,cls,termSel){const defs=db.extra[cls]||[];return tableList(D,cls).filter(t=>t.on!==false).filter(t=>t.kind==="extra"?(termSel==="all"&&defs.some(d=>d.id===t.ref)):(TERMS.includes(t.ref)&&(termSel==="all"||termSel===t.ref))).map(t=>t.kind==="extra"?"x:"+t.ref:t.ref)}
+function repRefs(cls){return refsOf(effDoc($("repDoc").value,cls),cls,$("repTerm").value)}
+function labelOf(t){if(t.kind==="term")return (curD().text&&curD().text[t.ref])||(TERM_META[t.ref]||{}).title||t.ref;
+ let found=null;Object.keys(db.extra||{}).some(c=>{const d=(db.extra[c]||[]).find(x=>x.id===t.ref);if(d){found=d.title+" ("+c+")";return true}return false});return found||t.label||"Extra table"}
+function toggleTable(kind,ref,on){const D=curD(),base=(D.tables&&D.tables.length)?D.tables.slice():defaultTablesAll();let t=base.find(x=>x.kind===kind&&x.ref===ref);if(!t){t={kind,ref,on:true};base.push(t)}t.on=!!on;D.tables=base;saveLocal();renderDesignForm();renderDesignPreview()}
+function tablesSectionHTML(){const D=curD(),cls=designCls!=="__default__"?designCls:null;
+ const items=tableList(D,cls).filter(t=>t.kind==="term"||!cls||(db.extra[cls]||[]).some(d=>d.id===t.ref));
+ return`<details class="sec" open><summary>📋 Result-er table – add / delete (calculation shathe shathe update hobe)</summary><div><div class="note">Tick = table result-e ache ar total / percentage / grade / rank-e dhora hobe. Untick = table result theke ar calculation theke bad jabe. Notun extra table Classes & Subjects tab-e toiri hoy, tarpor ekhane tick dile result-e add hobe.</div>${items.map(t=>`<label class="chk" style="margin:4px 0"><input type="checkbox" data-tbl="${t.kind}|${esc(t.ref)}"${t.on!==false?" checked":""}> ${esc(labelOf(t))}</label>`).join("")||'<div class="empty">Kono table nei.</div>'}</div></details>`}
+
+/* A4 zoom */
+function zoomBarHTML(){const D=curD(),cur=D.fit==="manual"?D.scale+"%":"Auto (A4 fit)";
+ return`<div class="note" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><b>🔍 A4 zoom:</b> <span>${cur}</span><button type="button" class="primary sm" data-act="zfit">A4-e fit kore save</button><button type="button" class="soft sm" data-act="zout">➖ 5%</button><button type="button" class="soft sm" data-act="zin">➕ 5%</button><button type="button" class="soft sm" data-act="z100">100%</button></div>`}
+function zoomClick(e){const b=e.target.closest("[data-act]");if(!b||!["zfit","zin","zout","z100"].includes(b.dataset.act))return;const D=curD(),a=b.dataset.act;
+ if(a==="zfit"){const c=document.querySelector("#designPreview .rc-card");let v=1;if(c){const old=c.dataset.fit;c.dataset.fit="auto";fitCard(c);v=+c.dataset.computed||1;c.dataset.fit=old}D.fit="manual";D.scale=Math.round(v*100)}
+ else if(a==="zin"){D.fit="manual";D.scale=Math.min(300,(+D.scale||100)+5)}
+ else if(a==="zout"){D.fit="manual";D.scale=Math.max(30,(+D.scale||100)-5)}
+ else{D.fit="manual";D.scale=100}
+ saveLocal();renderDesignForm();renderDesignPreview()}
+
+/* free layout section (lock + inspector) */
+function layoutSectionHTML(){const D=curD(),free=D.mode==="free",locked=!!D.layoutLocked,sel=(D.layout||[]).find(x=>x.id===layoutSel);
+ const head=`<div><label>Layout mode</label><select data-p="mode"><option value="classic"${free?"":" selected"}>Classic (auto table)</option><option value="free"${free?" selected":""}>Free (Word-style textbox)</option></select></div>`;
+ const tools=[["text","＋ Text box"],["terms","＋ Marks table"],["glance","＋ Result at a glance"],["img","＋ Picture / seal"],["box","＋ Box"]].map(([t,l])=>`<button type="button" class="primary sm" data-act="ladd" data-t="${t}">${l}</button>`).join("");
+ const lockBtn=`<button type="button" class="${locked?"success":"warn"} sm" data-act="llock">${locked?"🔓 Design unlock":"🔐 Design lock (edit bondho)"}</button>`;
+ const acts=`${lockBtn}<button type="button" class="soft sm" data-act="ldup">⧉ Duplicate</button><button type="button" class="danger sm" data-act="ldel">🗑 Delete</button><button type="button" class="warn sm" data-act="lreset">↺ Classic theke abar shuru</button>`;
+ const body=free?`${locked?`<div class="note err">🔐 Ei design lock kora ache – element add/sorano/delete hobe na. Edit korte "Design unlock" chapun.</div>`:""}<div class="rep-bar" style="margin-top:8px">${locked?"":tools}</div><div class="row-btns" style="margin-bottom:6px">${acts}</div>${sel?`<fieldset ${locked?"disabled":""} style="border:0;padding:0;margin:0">${inspectorHTML(sel)}</fieldset>`:`<div class="empty">Kono element select kora nei. Preview-te click korun, ba upore ＋ diye notun element din.</div>`}`
+  :`<div class="note" style="margin-top:8px">Free mode-e gele textbox/table Word-er moto jekhane khushi boshaben. Shuru-te <b>Free mode chalu korun</b> chapun, current design-er moto element tayeri hobe.</div><button type="button" class="success sm" data-act="lstart">🧩 Free mode chalu korun</button>`;
+ return`<details class="sec" open><summary>🧩 Free layout – Word-er moto textbox ar table</summary><div>${head}${body}</div></details>`}
+
+/* ========== v8: PER-SUBJECT COMPONENTS (on/off, custom names) ========== */
+function compsOf(s){if(!Array.isArray(s.comps)){s.comps=[{k:"w",n:"Written",max:+s.w||0,on:true,req:true},{k:"o",n:"Oral",max:+s.o||0,on:(+s.o||0)>0,req:false},{k:"a",n:"Assignment",max:+s.a||0,on:(+s.a||0)>0,req:false}]}return s.comps}
+function activeComps(s){return compsOf(s).filter(c=>c.on&&(+c.max||0)>0)}
+function fullOf(s){return activeComps(s).reduce((a,c)=>a+(+c.max||0),0)}
+function unionComps(subs){const seen={},out=[];subs.forEach(s=>activeComps(s).forEach(c=>{if(!seen[c.k]){seen[c.k]=1;out.push({k:c.k,n:c.n,req:!!c.req})}}));return out}
+function termTableHTML(tk,st,subs,D,o){const T=k=>fillBr(D.text[k]||""),U=o.comps?unionComps(subs):[];let tO=0,tF=0;
+ const trs=subs.map(s=>{const m=(st.terms&&st.terms[tk]&&st.terms[tk][s.name])||{},ac=activeComps(s),has=ac.some(c=>filled(m[c.k])),tot=ac.reduce((a,c)=>a+num(m[c.k]),0),full=fullOf(s);
+  if(has){tO+=tot;tF+=full}
+  const cells=o.comps?U.map(c=>{const on=ac.find(x=>x.k===c.k);return`<td>${on&&filled(m[c.k])?num(m[c.k]):"–"}</td>`}).join(""):"";
+  return`<tr><td>${esc(s.name)}</td>${cells}<td>${has?tot:"–"}</td>${o.grade?`<td>${has&&full>0?calcGrade(tot/full*100):"–"}</td>`:""}</tr>`}).join("");
+ const ncol=1+(o.comps?U.length:0)+1+(o.grade?1:0),pct=tF>0?(tO/tF*100).toFixed(2)+"%":"–",lbl=fill(D.text.totalLbl||"",{full:tF});
+ const totRow=o.grade?`<td colspan="${ncol-2}" style="text-align:left">${lbl}</td><td>${tF>0?tO:"–"}</td><td>${pct}</td>`:`<td colspan="${ncol-1}" style="text-align:left">${lbl}</td><td>${tF>0?tO+" ("+pct+")":"–"}</td>`;
+ return`<table class="rc-term-table"><thead><tr><th colspan="${ncol}" class="rc-term-title">${T(tk)}</th></tr><tr class="rc-subhead"><th>${T("hSubject")}</th>${o.comps?U.map(c=>`<th>${esc(c.n)}</th>`).join(""):""}<th>${T("hTotal")}</th>${o.grade?`<th>${T("hGrade")}</th>`:""}</tr></thead><tbody>${trs}<tr class="rc-total-row">${totRow}</tr></tbody></table>`}
+function setupChange(e){const el=e.target;if(!el.dataset||el.dataset.si===undefined)return;const cls=$("setupClass").value,list=db.config[cls]||[],i=+el.dataset.si,s=list[i];if(!s)return;
+ if(el.dataset.sf==="name"){const v=el.value.trim();if(!v||list.some((x,j)=>j!==i&&x.name.toLowerCase()===v.toLowerCase())){alert(v?"Ei naame subject age theke ache.":"Subject-er naam din.");return renderSetupTable()}
+  const old=s.name;s.name=v;db.students.filter(st=>st.cls===cls&&st.terms).forEach(st=>{let ch=false;Object.values(st.terms).forEach(t=>{if(t&&t[old]!==undefined){t[v]=t[old];delete t[old];ch=true}});if(ch)pushStudent(st)})}
+ else if(el.dataset.cc!==undefined){const c=compsOf(s)[+el.dataset.cc];if(!c)return;const f=el.dataset.cf;
+  if(f==="on")c.on=el.checked;else if(f==="req")c.req=el.checked;else if(f==="max")c.max=Math.max(0,+el.value||0);else if(f==="n")c.n=el.value.trim()||c.n}
+ else return;
+ s.full=fullOf(s);saveLocal();renderSetupTable()}
+function setupClick(e){const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,cls=$("setupClass").value,list=db.config[cls]||[],i=+b.dataset.si,s=list[i];
+ if(a==="sdel")return removeSetupRow(i);
+ if(a==="mup")return moveSubj(i,i-1);
+ if(a==="mdown")return moveSubj(i,i+1);
+ if(!s)return;
+ if(a==="cadd"){const n=prompt("Component naam (jemon: Practical)","");if(!n||!n.trim())return;const mx=+prompt("Max marks","10");if(!(mx>=0))return;
+  compsOf(s).push({k:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),n:n.trim(),max:mx,on:true,req:false});s.full=fullOf(s);saveLocal();renderSetupTable()}
+ else if(a==="cdel"){if(!confirm("Ei component delete korben? Ei component-er marks ar hishab theke bad jabe."))return;compsOf(s).splice(+b.dataset.cc,1);s.full=fullOf(s);saveLocal();renderSetupTable()}}
+/* ========== v9: SHEET CHECK, SUBJECT ORDER, PRINT SAME AS PRINT TAB ========== */
+function pingSheet(){const url=(db.sheetUrl||"").trim();if(!url)return;
+ jsonp(url,{action:"PING"},15000).then(d=>{if(d&&d.status==="ok")setStatus("✅ Google Sheet connected • Sheet: "+d.sheet+" • "+d.students+" ta student record ache");else throw new Error(d&&d.message||"bad")})
+ .catch(err=>setStatus("❌ Google Sheet-e connect hocche na: "+sheetErrText(err),true))}
+function moveSubj(from,to){const cls=$("setupClass").value,arr=db.config[cls];if(!arr||to<0||to>=arr.length||from===to)return;const[x]=arr.splice(from,1);arr.splice(to,0,x);saveLocal();renderSetupTable();pushMeta()}
+function setupDragStart(e){const h=e.target.closest(".drag-handle");if(!h)return;e.dataTransfer.setData("text/plain",h.dataset.dr);e.dataTransfer.effectAllowed="move"}
+function setupDragOver(e){if(e.target.closest("tr[data-row]")){e.preventDefault();e.dataTransfer.dropEffect="move"}}
+function setupDrop(e){const tr=e.target.closest("tr[data-row]");if(!tr)return;e.preventDefault();const from=+e.dataTransfer.getData("text/plain"),to=+tr.dataset.row;if(!isNaN(from))moveSubj(from,to)}
+function sendToPrint(doc,cls,yr,roll,scope){switchTab("print");
+ $("prtDoc").value=doc;$("prtClass").value=cls;$("prtYear").value=yr;$("prtScope").value=scope;$("prtTerm").value=$("repTerm").value;
+ if(roll)$("prtStudent").value=String(roll);
+ onPrintDocChange();$("panelPrint").scrollIntoView({behavior:"smooth"})}
+
+/* ========== v10: SHEET TEST ========== */
+async function sheetTest(){const url=(db.sheetUrl||"").trim();if(!url)return alert("Age Google Sheet Web App URL (.../exec) din.");
+ setStatus("🧪 Sheet test cholche...");
+ try{const d=await jsonp(url,{action:"TEST"},15000);
+  if(d&&d.status==="ok"){setStatus("✅ Sheet test pass");alert("✅ Sheet-e test data likha holo.\nSheet: "+d.sheet+"\nStudent sankhya: "+d.students+"\n\n'Test' tab-e ekta row dekhben.")}
+  else{setStatus("❌ Sheet test fail",true);alert("❌ Sheet error:\n"+((d&&d.message)||"unknown"))}}
+ catch(err){setStatus("❌ Sheet test fail: "+sheetErrText(err),true);alert("❌ Sheet test fail\n\nKaron: "+sheetErrText(err)+"\n\nCheck korun:\n1. URL ta .../exec diye sesh hoy ki\n2. Apps Script-e Deploy → Who has access: Anyone\n3. Notun version deploy kora hoyeche ki")}}
+/* ========== v11: JSONP (browser CORS block bypass) ========== */
+let jsonpSeq=0;
+function jsonp(url,params,timeoutMs){return new Promise((res,rej)=>{const cb="rapCb"+(++jsonpSeq)+"_"+Date.now();
+ const qs=Object.entries(Object.assign({},params,{callback:cb,t:Date.now()})).map(([k,v])=>encodeURIComponent(k)+"="+encodeURIComponent(v)).join("&");
+ const sc=document.createElement("script");let done=false;
+ const finish=()=>{clearTimeout(tm);delete window[cb];sc.remove()};
+ const tm=setTimeout(()=>{if(!done){done=true;finish();const e=new Error("timeout");e.kind="timeout";rej(e)}},timeoutMs||15000);
+ window[cb]=d=>{if(done)return;done=true;finish();res(d)};
+ sc.onerror=()=>{if(!done){done=true;finish();const e=new Error("load");e.kind="load";rej(e)}};
+ sc.src=url+(url.includes("?")?"&":"?")+qs;document.body.appendChild(sc)})}
+function sheetErrText(err){if(err&&err.kind==="timeout")return"Apps Script-er response aschhe na (Web App URL ba deploy check korun)";
+ if(err&&err.kind==="load")return"Apps Script page khola jachhe na – URL .../exec kina, ar Who has access: Anyone kina check korun";
+ return(err&&err.message)||"unknown"}
+
+/* ========== v12: VERIFY, CLEAN PRINT WINDOW, FORM RESET ========== */
+function verifyItem(url,body){if(body.action!=="SAVE_STUDENT")return Promise.resolve(true);
+ return jsonp(url,{action:"HAS",key:body.key},10000).then(d=>!!(d&&d.found)).catch(()=>false)}
+function clearEntryForm(){["inpRoll","inpName","inpReg","inpPromoted"].forEach(id=>$(id).value="");entryLoaded=false;renderEntryForm();const r=$("inpRoll");if(r)r.focus()}
+function printNow(){const area=$("printPreviewArea"),pages=area.querySelectorAll(".rc-page");
+ if(!pages.length)return alert("Print-er jonno kono page nei. Upor theke doc, class ar student select korun.");
+ const land=pages[0].classList.contains("land"),css=[...document.querySelectorAll("style")].map(x=>x.textContent).join("\n");
+ const w=window.open("","_blank");if(!w)return alert("Popup block hoyeche. Browser-e popup allow kore abar Print chapun.");
+ w.document.open();
+ w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Rising Academy – Print</title><style>${css}
+ @page{size:A4 ${land?"landscape":"portrait"};margin:0}
+ html,body{margin:0!important;padding:0!important;background:#fff!important;min-height:0!important}
+ #pp{display:block!important;max-width:none!important;margin:0!important;gap:0!important}
+ .rc-page{zoom:1!important;margin:0!important;box-shadow:none!important;width:${land?"297mm":"210mm"}!important;height:${land?"210mm":"297mm"}!important;break-after:page;page-break-after:always}
+ .rc-page:last-child{break-after:auto;page-break-after:auto}
+ </style></head><body><div id="pp" class="rc-wrapper">${area.innerHTML}</div></body></html>`);
+ w.document.close();
+ setTimeout(()=>{try{w.focus();w.print()}catch(e){}},700)}
+
+/* ========== v13: CHUNKED JSONP SAVE, PDF = PRINT PIPELINE ========== */
+function sendViaJsonp(url,body,id){const enc=encodeURIComponent(JSON.stringify(body)),SZ=900,n=Math.max(1,Math.ceil(enc.length/SZ)),cid=String(id||newId()).replace(/[^A-Za-z0-9_-]/g,"");
+ let p=Promise.resolve();
+ for(let i=0;i<n;i++){const part=enc.slice(i*SZ,(i+1)*SZ);p=p.then(()=>jsonp(url,{action:"SAVE",id:cid,i,n,data:part},20000))}
+ return p.then(d=>{if(!d||d.status!=="ok")throw new Error((d&&d.message)||"unknown");return d})}
+
+/* ========== INIT ========== */
+(function init(){
+ loadLocal();const ap=new URLSearchParams(location.search).get("api");if(ap){db.sheetUrl=ap;saveLocal()}
+ populateClassSelects();$("loginSheetUrl").value=db.sheetUrl||"";
+ $("loginForm").addEventListener("submit",doLogin);
+ $("btnShowPw").addEventListener("click",()=>{const p=$("loginPass");p.type=p.type==="password"?"text":"password"});
+ $("btnLogoutNow").addEventListener("click",doLogout);$("btnSyncNow").addEventListener("click",()=>pullSheet(false));
+ $("btnUpdateTopUrl").addEventListener("click",()=>{db.sheetUrl=$("topSheetUrl").value.trim();saveLocal();pullSheet(false)});
+ document.querySelectorAll("#adminNavTabs button").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+ $("modalBack").addEventListener("click",e=>{if(e.target.id==="modalBack")closeModal()});
+ ["verClassFilter","verStatusFilter","verTeacherFilter"].forEach(id=>$(id).addEventListener("change",renderVerifyTable));
+ $("inpClass").addEventListener("change",onEntryClassChange);$("inpYear").addEventListener("change",loadExistingStudentIntoForm);$("inpRoll").addEventListener("input",loadExistingStudentIntoForm);
+ $("inpTermMode").addEventListener("change",renderEntryForm);$("panelEntry").addEventListener("click",e=>{if(e.target.closest("#btnSaveMarks"))saveStudentMarks();if(e.target.closest("#btnResetMarks"))clearEntryForm()});$("setupClass").addEventListener("change",renderSetupTable);
+ $("desDoc").addEventListener("change",()=>{designDoc=$("desDoc").value;renderDesignForm();renderDesignPreview()});
+ $("designForm").addEventListener("input",onDesignEvent);$("designForm").addEventListener("change",onDesignEvent);
+ $("prtDoc").addEventListener("change",onPrintDocChange);
+ ["prtClass","prtYear","prtScope"].forEach(id=>$(id).addEventListener("change",()=>{populatePrintStudents();renderPrintPreview()}));
+ ["prtStudent","prtTerm","prtTop"].forEach(id=>$(id).addEventListener("change",renderPrintPreview));
+ window.addEventListener("resize",()=>{zoomPages($("printPreviewArea"));zoomPages($("designPreview"))});
+ ["repYear","repDoc","repTerm","repClass"].forEach(id=>$(id).addEventListener("change",renderReports));
+ $("repCards").addEventListener("click",e=>{const c=e.target.closest("[data-cls]");if(!c)return;repSel=repSel===c.dataset.cls?null:c.dataset.cls;renderReports()});
+ $("repDetail").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,i=+b.dataset.i;
+  if(a==="print")printOne(i);else if(a==="details")openDetails(i);else if(a==="saveDetails")saveDetails(i);else if(a==="closeDetails")$("repDetForm").innerHTML="";else if(a==="classPdf")classPdf();else if(a==="classPrint")classPrint()});
+ $("repDetail").addEventListener("change",e=>{if(e.target.id!=="dPhoto"||!e.target.files[0])return;compressImage(e.target.files[0],160,24000,false).then(d=>{pendingPhoto=d}).catch(()=>{alert("Photo use kora gelo na.");e.target.value=""})});
+ $("designForm").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;if(b.dataset.act==="lockFmt")lockFormat();if(b.dataset.act==="unlockFmt")unlockFormat()});
+ $("featFiles").addEventListener("change",featOnFiles);
+$("btnSheetTest").addEventListener("click",sheetTest);
+$("setupTableWrap").addEventListener("change",setupChange);
+$("setupTableWrap").addEventListener("dragstart",setupDragStart);$("setupTableWrap").addEventListener("dragover",setupDragOver);
+$("setupTableWrap").addEventListener("drop",setupDrop);$("setupTableWrap").addEventListener("dragend",()=>renderSetupTable());$("setupTableWrap").addEventListener("click",setupClick);
+$("designForm").addEventListener("click",zoomClick);
+$("setupClass").addEventListener("change",renderExtraList);
+$("designForm").addEventListener("click",layoutClick);
+$("designPreview").addEventListener("pointerdown",dragStart);$("designPreview").addEventListener("pointermove",dragMove);
+$("designPreview").addEventListener("pointerup",dragEnd);$("designPreview").addEventListener("pointercancel",dragEnd);
+window.addEventListener("online",()=>{flushOutbox().then(()=>{if(currentSession)refreshAll()})});
+ if(db.sheetUrl)flushOutbox();
+ try{const s=JSON.parse(sessionStorage.getItem(SS_KEY)||"null");if(s){currentSession=s;openApp();if(db.sheetUrl)pullSheet(true)}}catch(e){}
+})();
+</script>
+</body>
+</html>
